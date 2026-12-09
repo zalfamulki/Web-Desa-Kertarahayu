@@ -1,10 +1,10 @@
 /* Dasbor data: pemilih dusun, ringkasan angka, tab, dan grafik. Penanda yang berpindah digerakkan Motion. */
-.dash { display: grid; gap: 22px; }
+.dash { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; max-width: 100%; }
 
 /* Pemilih dusun: lima kartu, satu kotak hijau meluncur ke kartu terpilih */
 .dusun-filter { border: 0; padding: 0; margin: 0; min-width: 0; }
 .dusun-filter legend { font-weight: 600; font-size: 14px; color: var(--muted); margin-bottom: 10px; padding: 0; }
-.dusun-options { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.dusun-options { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .dusun-options input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
 .dusun-pill { position: absolute; z-index: 0; left: 0; top: 0; width: 0; height: 0; background: var(--green-dark); border-radius: var(--radius); pointer-events: none; box-shadow: 0 12px 24px -14px rgba(15, 59, 44, .8); }
 .dusun-options label { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 14px 16px 16px; border: 1px solid #b5c3b8; border-radius: var(--radius); background: var(--white); color: var(--ink); transition: color .25s, border-color .25s, background-color .25s; user-select: none; }
@@ -25,7 +25,7 @@
 .kpis-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
 .kpis-title strong { font: 500 24px/1.2 var(--display); color: var(--green-dark); }
 .kpis-title span { font-size: 14px; color: var(--muted); }
-.kpi-grid { display: grid; grid-template-columns: 1.5fr repeat(5, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.kpi-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(5, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .kpi { background: var(--white); padding: 18px 18px 16px; display: flex; flex-direction: column; gap: 4px; transition: background-color .2s; }
 .kpi:hover { background: #f2f7f3; }
 .kpi dt { font-size: 13px; color: var(--muted); }
@@ -35,13 +35,13 @@
 .kpi-main dd { font-size: 44px; color: var(--accent-dark); }
 
 /* Tab dengan garis penanda yang meluncur */
-.tabs { position: relative; display: flex; gap: 6px; border-bottom: 1px solid #b5c3b8; overflow-x: auto; }
+.tabs { position: relative; display: flex; gap: 6px; border-bottom: 1px solid #b5c3b8; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
 .tabs button { background: none; border: 0; padding: 0 18px; min-height: 48px; font-weight: 600; font-size: 15px; color: #34443a; white-space: nowrap; transition: background-color .2s, color .2s; }
 .tabs button:hover { background: #dfe9e1; }
 .tabs button[aria-selected="true"] { color: var(--green-dark); }
 .tab-indicator { position: absolute; left: 0; top: 0; width: 0; height: 3px; background: var(--accent); pointer-events: none; }
 
-.panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
 .card-wide { grid-column: 1 / -1; }
 .scope-note { font-size: 14px; background: #fff7dc; border: 1px solid #e8d58a; color: #4a3d0a; padding: 10px 14px; border-radius: var(--radius); margin: 8px 0 14px; }
 .scope-note .link-button { color: #4a3d0a; margin-left: 6px; }
@@ -84,11 +84,11 @@ li.bar-row:hover { background: #eef4ef; }
 
 /* Piramida penduduk dengan keterangan saat disorot */
 .pyr-readout { min-height: 3em; margin: 4px 0 12px; padding: 10px 14px; background: var(--sunk); border-radius: var(--radius); font-size: 14px; color: #2b3a31; }
-.pyr-head { display: grid; grid-template-columns: 1fr 64px 1fr; text-align: center; font-size: 13px; font-weight: 600; margin: 4px 0 6px; }
+.pyr-head { display: grid; grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); text-align: center; font-size: 13px; font-weight: 600; margin: 4px 0 6px; }
 .pyr-head span:first-child { color: var(--blue-text); text-align: right; padding-right: 34px; }
 .pyr-head span:last-child { color: var(--red-text); text-align: left; padding-left: 34px; }
 .pyramid { display: grid; gap: 3px; }
-.pyr-row { display: grid; grid-template-columns: 34px 1fr 64px 1fr 34px; align-items: center; font-size: 13px; border-radius: 2px; padding: 1px 0; transition: background-color .15s; }
+.pyr-row { display: grid; grid-template-columns: 34px minmax(0, 1fr) 64px minmax(0, 1fr) 34px; align-items: center; font-size: 13px; border-radius: 2px; padding: 1px 0; transition: background-color .15s; }
 .pyr-row:hover, .pyr-row.is-active { background: #e3eee6; }
 .pyr-val { font-variant-numeric: tabular-nums; color: var(--muted); }
 .pyr-val-l { text-align: right; padding-right: 6px; }

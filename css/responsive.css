@@ -1,4 +1,5 @@
-/* Pada layar sempit semua susunan mengalir menjadi satu atau dua kolom. */
+/* Pada layar sempit semua susunan mengalir menjadi satu atau dua kolom.
+   Semua kolom memakai minmax(0, 1fr) agar isi (tab, tabel, grafik) tidak pernah melebarkan halaman melebihi layar. */
 @media (max-width: 1080px) {
   .nav-links { gap: 2px; font-size: 13.5px; }
   .nav-links a { padding: 0 10px; }
@@ -6,72 +7,87 @@
 }
 
 @media (max-width: 1000px) {
-  .dusun-options { grid-template-columns: repeat(2, 1fr); }
+  .dusun-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dusun-options label[for="dusun-all"] { grid-column: 1 / -1; }
-  .kpi-grid { grid-template-columns: repeat(3, 1fr); }
+  .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .kpi-main { grid-column: 1 / -1; }
 }
 
 @media (max-width: 900px) {
   html { scroll-padding-top: 80px; }
-  .site-header { height: 72px; padding: 0 6%; }
-  .brand-mark { width: 38px; height: 42px; }
-  .site-nav { display: none; position: absolute; top: 72px; left: 0; right: 0; background: var(--white); padding: 10px 6% 20px; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .site-header { height: 72px; padding: 0 5%; gap: 12px; }
+  .brand { flex: 1 1 auto; min-width: 0; }
+  .brand-mark { width: 36px; height: 40px; }
+  .brand-copy { min-width: 0; }
+  .brand-copy strong, .brand-copy small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .site-nav { display: none; position: absolute; top: 72px; left: 0; right: 0; width: 100%; max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overflow-y: auto; background: var(--white); padding: 10px 5% 20px; flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -20px rgba(15, 59, 44, .35); font-size: 16px; }
   .site-nav.open { display: flex; }
   .nav-links { margin: 0; flex-direction: column; align-items: stretch; gap: 0; width: 100%; }
-  .nav-links a { padding: 10px 12px; border-radius: 6px; }
+  .nav-links a { padding: 10px 12px; min-height: 46px; border-radius: 6px; }
   .site-nav .nav-contact { margin-top: 14px; justify-content: center; }
-  .menu-toggle { width: 44px; height: 44px; border: 1px solid #8fa396; background: transparent; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center; gap: 6px; align-items: center; color: var(--green-dark); }
+  .menu-toggle { flex: none; width: 44px; height: 44px; border: 1px solid #8fa396; background: transparent; border-radius: var(--radius); display: flex; flex-direction: column; justify-content: center; gap: 6px; align-items: center; color: var(--green-dark); }
   .menu-toggle span { width: 20px; height: 2px; background: currentColor; }
 
-  .hero { padding: 44px 6% 48px; }
-  .hero-top { grid-template-columns: 1fr; gap: 32px; }
+  .hero { padding: 40px 5% 44px; }
+  .hero-top { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .hero h1 { font-size: clamp(38px, 11vw, 64px); }
+  .hero-intro { font-size: 16px; }
   .hero-emblem { justify-content: flex-start; }
-  .hero-emblem img { width: min(100%, 200px); }
-  .hero-bar { margin-top: 32px; flex-direction: column; align-items: stretch; padding: 18px; gap: 18px; }
-  .hero-stats { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero-emblem img { width: min(100%, 180px); }
+  .hero-bar { margin-top: 28px; flex-direction: column; align-items: stretch; padding: 18px; gap: 18px; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .hero-stats > div { padding-left: 0; border-left: 0; }
   .hero-cta { width: 100%; }
 
-  .section-wrap { padding: 68px 6%; }
-  .section-head { margin-bottom: 36px; }
-  .profile-grid, .border-and-map, .land-and-dusun, .potential-layout, .contact { grid-template-columns: 1fr; gap: 36px; }
-  .border-and-map, .land-and-dusun { margin-top: 48px; }
-  .government { grid-template-columns: 1fr; row-gap: 44px; }
-  .timeline li { grid-template-columns: 1fr; gap: 4px; }
-  .panel-grid { grid-template-columns: 1fr; }
-  .contact { padding-top: 56px; padding-bottom: 56px; }
-  .site-footer { padding: 14px 6%; }
+  .section-wrap { padding: 64px 5%; }
+  .section-head { margin-bottom: 32px; }
+  .section-head h1, .section-head h2, .contact-title h2 { font-size: clamp(30px, 8.5vw, 44px); }
+  .profile-grid, .border-and-map, .land-and-dusun, .potential-layout, .contact { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .border-and-map, .land-and-dusun { margin-top: 44px; }
+  .government { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .timeline li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .panel-grid { grid-template-columns: minmax(0, 1fr); }
+  .contact { padding-top: 52px; padding-bottom: 52px; }
+  .contact-detail { justify-self: stretch; max-width: none; }
+  .site-footer { padding: 16px 5%; justify-content: center; text-align: center; }
 }
 
 @media (max-width: 560px) {
   .dc-num { font-size: 24px; }
   .dusun-options label { padding: 12px 14px 14px; }
-  .kpi-grid { grid-template-columns: 1fr 1fr; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { padding: 14px 14px 12px; }
   .kpi dd { font-size: 26px; }
   .kpi-main dd { font-size: 38px; }
   .donut-wrap { gap: 20px; }
   .donut-box { width: 168px; height: 168px; }
   .donut-center strong { font-size: 28px; }
   .org-figure img { padding: 10px; }
-  .potential-primary { padding: 28px 24px; }
-  .spec > div { grid-template-columns: 1fr; gap: 2px; }
-  .bar-row { grid-template-columns: 1fr auto; gap: 4px 12px; }
+  .potential-primary { padding: 28px 22px; }
+  .potential-primary h3 { font-size: 26px; }
+  .potential-item { padding: 18px; }
+  .spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
   .bar-track { grid-column: 1 / -1; grid-row: 2; }
   .bar-value { grid-row: 1; grid-column: 2; }
-  .card { padding: 20px 18px 22px; }
+  .card { padding: 20px 16px 22px; }
   .data-table { font-size: 14px; }
   .data-table th, .data-table td { padding: 10px 8px; }
-  .pyr-row { grid-template-columns: 30px 1fr 52px 1fr 30px; font-size: 12px; }
-  .pyr-head { grid-template-columns: 1fr 52px 1fr; }
-  .pyr-head span:first-child { padding-right: 28px; }
-  .pyr-head span:last-child { padding-left: 28px; }
+  .pyr-row { grid-template-columns: 32px minmax(0, 1fr) 54px minmax(0, 1fr) 32px; font-size: 12.5px; }
+  .pyr-head { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); }
+  .pyr-head span:first-child { padding-right: 30px; }
+  .pyr-head span:last-child { padding-left: 30px; }
+  .map-dialog { padding: 12px; }
   .map-dialog img { min-width: 520px; }
   .map-slot { min-height: 260px; aspect-ratio: 4 / 3; }
-  .vision { padding: 26px 22px; }
+  .vision { padding: 26px 20px; }
+  .map-figure figcaption, .org-figure figcaption { padding: 12px 14px; }
 }
 
-@media (max-width: 380px) {
-  .brand-copy strong { font-size: 13px; }
-  .hero h1 { font-size: 46px; }
+@media (max-width: 360px) {
+  .brand-copy strong { font-size: 15px; }
+  .brand-copy small { font-size: 11px; }
+  .brand-mark { width: 32px; height: 36px; }
+  .dusun-options { grid-template-columns: minmax(0, 1fr); }
+  .hero-stats { grid-template-columns: minmax(0, 1fr); }
 }
