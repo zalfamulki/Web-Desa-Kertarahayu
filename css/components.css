@@ -1,0 +1,75 @@
+/* Tombol dan tautan */
+.button-primary, .button-secondary, .dialog-close { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px; border-radius: var(--radius); font-weight: 600; font-size: 15px; border: 1px solid transparent; transition: background-color .2s, color .2s; }
+.button-primary { background: var(--accent); color: var(--white); box-shadow: 0 4px 12px -4px rgba(184, 86, 26, .45); }
+.button-primary:hover { background: var(--accent-dark); color: var(--white); }
+.button-secondary, .dialog-close { background: transparent; border-color: #8fa396; color: var(--green-dark); }
+.button-secondary:hover, .dialog-close:hover { background: var(--green-dark); color: var(--white); }
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; color: var(--green-dark); border-bottom: 1px solid currentColor; }
+.text-link:hover { color: var(--blue-text); }
+.link-button { background: none; border: 0; padding: 0; min-height: 44px; font-weight: 600; text-decoration: underline; color: var(--green-dark); }
+.link-button:hover { color: var(--blue-text); }
+
+/* Kartu hanya dipakai untuk kelompok data yang berdiri sendiri. Hover memakai garis tepi karena transform dipegang oleh Motion. */
+.card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px 26px; transition: border-color .25s, box-shadow .25s; }
+.card:hover { border-color: #a9bcad; box-shadow: 0 8px 22px -14px rgba(15, 59, 44, .45); }
+.card h3 { font-size: 21px; }
+.card-hint { font-size: 14px; color: var(--muted); margin: 6px 0 16px; }
+.card-hint:last-child { margin-bottom: 0; margin-top: 16px; }
+
+/* Daftar keterangan */
+.spec > div { display: grid; grid-template-columns: minmax(130px, .8fr) 1.2fr; gap: 6px 20px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.spec dt { color: var(--muted); font-size: 14px; }
+.spec dd { font-weight: 500; }
+.profile-region .spec, .card .spec { margin-top: 12px; }
+
+/* Garis waktu sejarah: isinya memang berurutan */
+.timeline { margin-top: 26px; border-top: 1px solid var(--line); }
+.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.timeline time { font: 500 17px/1.4 var(--display); color: var(--green-dark); }
+
+/* Bentang alam */
+.landform { display: flex; height: 18px; margin-top: 10px; border-radius: 2px; overflow: hidden; }
+.landform-plain, .key.landform-plain { background: #9bb98a; }
+.landform-hill, .key.landform-hill { background: var(--green); }
+.landform-mountain, .key.landform-mountain { background: #0b2a1f; }
+.landform-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 10px; color: var(--muted); }
+.key { display: inline-block; width: 12px; height: 12px; margin-right: 7px; border-radius: 2px; vertical-align: -1px; }
+
+/* Peta wilayah, bagan struktur organisasi, dan wadah peta mitigasi */
+.map-figure, .org-figure { border: 1px solid var(--line); background: var(--white); border-radius: 10px; overflow: hidden; box-shadow: 0 8px 24px -18px rgba(15, 59, 44, .2); }
+.map-figure img, .org-figure img { display: block; width: 100%; }
+.org-figure img { padding: 20px; background: var(--white); }
+.map-figure figcaption, .org-figure figcaption { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 18px; font-size: 14px; color: var(--muted); background: var(--paper); border-top: 1px solid var(--line); }
+.map-dialog { border: 0; padding: 16px; border-radius: var(--radius); max-width: min(94vw, 1100px); max-height: 94vh; background: var(--white); overflow: auto; }
+.map-dialog::backdrop { background: rgba(10, 30, 22, .72); }
+.map-dialog img { display: block; width: 100%; min-width: 640px; margin-top: 12px; }
+.dialog-close { display: flex; margin-left: auto; }
+.map-slot { width: 100%; aspect-ratio: 16 / 9; min-height: 360px; background: var(--white); border: 2px dashed #9fb2a4; border-radius: var(--radius); display: grid; place-items: center; overflow: hidden; }
+.map-slot > iframe, .map-slot > img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
+.map-empty { text-align: center; padding: 24px; max-width: 360px; }
+.map-empty h2 { font: 500 24px/1.25 var(--display); color: var(--green-dark); letter-spacing: -.01em; }
+.map-empty p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+
+/* Tabel */
+.table-scroll { overflow-x: auto; margin-top: 12px; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.data-table th, .data-table td { padding: 11px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+.data-table thead th { font-size: 13px; color: var(--muted); font-weight: 600; border-bottom: 2px solid var(--green-dark); white-space: nowrap; }
+.data-table tbody th { font-weight: 600; }
+.data-table tbody tr { transition: background-color .15s; }
+.data-table tbody tr:hover { background: #eef4ef; }
+.data-table td:not(:first-child):not(:last-child) { font-variant-numeric: tabular-nums; }
+.data-table tfoot th, .data-table tfoot td { font-weight: 700; border-bottom: 0; background: var(--sunk); }
+.leaders .data-table { margin-top: 14px; max-width: 760px; }
+.data-table tr.current th, .data-table tr.current td { background: var(--sunk); font-weight: 600; }
+
+/* Misi */
+.mission-list { counter-reset: misi; }
+.mission-list li { counter-increment: misi; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.mission-list li::before { content: counter(misi); font: 500 18px/1.5 var(--display); color: var(--green); }
+
+/* Struktur organisasi dan riwayat */
+.structure h3, .leaders h3 { margin-bottom: 18px; }
+
+/* Pemuatan dan kegagalan */
+.dash .include-loading, .dash .include-error { padding: 24px 0; }

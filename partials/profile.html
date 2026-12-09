@@ -1,0 +1,79 @@
+<section class="profile section-wrap" id="profil" aria-labelledby="profile-title">
+  <div class="section-head">
+    <h2 id="profile-title">Profil Desa Kertarahayu</h2>
+    <p class="lead">Kertarahayu adalah desa termuda di Kecamatan Jatiwaras, hasil pemekaran dari Desa Kersagalih. Desa ini tergabung dalam kerja sama antardesa Kawasan Pancamandala.</p>
+  </div>
+
+  <div class="profile-grid">
+    <div class="profile-history">
+      <h3>Sejarah</h3>
+      <p>Desa Kersagalih adalah desa induk dari tiga desa yang ada sekarang: Kertarahayu, Mandalamekar, dan Mandalahurip, yang lahir dari pemekaran berikutnya. Proses pemekaran Kertarahayu dipelopori Bapak Surachmat.</p>
+      <ol class="timeline">
+        <li><time datetime="1982">1982</time><span>Proses pemekaran Desa Kertarahayu dimulai.</span></li>
+        <li><time datetime="2002-11-28">28 November 2002</time><span>Bupati Tasikmalaya meresmikan Kertarahayu sebagai desa. Pemerintahan sementara berkantor di Madrasah Diniyah Mathlaul Huda, Dusun Anggalasan, lalu pindah ke rumah Bapak Soleh yang berdekatan.</span></li>
+        <li><time datetime="2004">2004</time><span>Warga bermusyawarah membangun kantor desa dengan dana swadaya setiap kepala keluarga sesuai kemampuan.</span></li>
+        <li><time datetime="2005">2005</time><span>Pembangunan kantor desa dimulai di Dusun Cicariu, di atas tanah desa hasil tukar guling dengan tanah warga.</span></li>
+        <li><time datetime="2006-03">Maret 2006</time><span>Pemerintah desa pindah ke kantor yang baru.</span></li>
+      </ol>
+    </div>
+
+    <div class="profile-region">
+      <h3>Letak dan wilayah</h3>
+      <dl class="spec">
+        <div><dt>Posisi</dt><dd>Sebelah utara ibu kota Kecamatan Jatiwaras</dd></div>
+        <div><dt>Jarak ke ibu kota kecamatan</dt><dd>7 km</dd></div>
+        <div><dt>Jarak ke ibu kota kabupaten</dt><dd>30 km</dd></div>
+        <div><dt>Jarak ke ibu kota provinsi</dt><dd>sekitar 235 km</dd></div>
+        <div><dt>Ketinggian</dt><dd>500 sampai 700 meter di atas permukaan laut</dd></div>
+        <div><dt>Suhu rata-rata</dt><dd>25 sampai 28 °C</dd></div>
+        <div><dt>Luas wilayah</dt><dd>6,28 km² (628 ha)</dd></div>
+      </dl>
+      <h4>Bentang alam</h4>
+      <div class="landform" role="img" aria-label="Bentang alam: dataran 40 persen, bukit 40 persen, pegunungan 20 persen">
+        <span class="landform-plain" style="flex:40"></span><span class="landform-hill" style="flex:40"></span><span class="landform-mountain" style="flex:20"></span>
+      </div>
+      <p class="landform-legend"><span><i class="key landform-plain"></i>Dataran 40%</span><span><i class="key landform-hill"></i>Bukit 40%</span><span><i class="key landform-mountain"></i>Pegunungan 20%</span></p>
+    </div>
+  </div>
+
+  <div class="border-and-map">
+    <div class="borders">
+      <h3>Batas wilayah</h3>
+      <dl class="spec">
+        <div><dt>Utara</dt><dd>Desa Banjarwaringin dan Desa Mandalawangi, Kecamatan Salopa</dd></div>
+        <div><dt>Timur</dt><dd>Desa Mandalahayu, Kecamatan Salopa, dan Desa Tanjungbarang, Kecamatan Cikatomas</dd></div>
+        <div><dt>Selatan</dt><dd>Desa Mandalamekar dan Desa Mandalahurip, Kecamatan Jatiwaras</dd></div>
+        <div><dt>Barat</dt><dd>Desa Kersagalih dan Desa Ciwarak, Kecamatan Jatiwaras</dd></div>
+      </dl>
+    </div>
+    <figure class="map-figure">
+      <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
+      <figcaption>
+        <span>Peta dasar wilayah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
+        <button type="button" class="button-secondary" id="map-open" data-dialog-open="map-dialog">Perbesar peta</button>
+      </figcaption>
+    </figure>
+  </div>
+
+  <dialog class="map-dialog" id="map-dialog" aria-label="Peta dasar wilayah Desa Kertarahayu">
+    <button type="button" class="dialog-close" data-close>Tutup peta</button>
+    <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu ukuran penuh">
+  </dialog>
+
+  <div class="land-and-dusun">
+    <div class="card">
+      <h3>Peruntukan lahan</h3>
+      <div id="lahan-chart"></div>
+    </div>
+    <div class="card">
+      <h3>Empat dusun</h3>
+      <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Dusun</th><th scope="col">Luas (ha)</th><th scope="col">RW</th><th scope="col">RT</th><th scope="col">Penduduk</th><th scope="col">Kepala wilayah</th></tr></thead>
+          <tbody id="dusun-body"></tbody>
+          <tfoot id="dusun-foot"></tfoot>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
