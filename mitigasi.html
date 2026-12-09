@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#0f3b2c">
   <meta name="description" content="Peta mitigasi bencana alam Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya.">
   <title>Peta Mitigasi Bencana | Desa Kertarahayu</title>
+  <script>try { if (sessionStorage.getItem('splash-seen')) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
   <link rel="icon" href="logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +18,15 @@
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
+  <div class="splash" id="splash" role="status" aria-live="polite">
+    <div class="splash-inner">
+      <div class="splash-mark"><img src="logo.jpg" width="422" height="461" alt="Lambang Desa Kertarahayu"></div>
+      <p class="splash-name">Desa <em>Kertarahayu</em></p>
+      <p class="splash-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
+      <div class="splash-bar" aria-hidden="true"><span></span></div>
+      <p class="splash-status">Memuat informasi desa...</p>
+    </div>
+  </div>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <div data-include="partials/header.html" class="include-loading" role="status">Memuat navigasi desa...</div>
   <main id="konten">

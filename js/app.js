@@ -7,6 +7,27 @@ import { loadMotion, initReveal, initScrollProgress, initPress } from './motion.
 /* Pustaka animasi dimuat bersamaan dengan bagian halaman, tetapi tidak pernah menahan tampilan. */
 const motionReady = loadMotion();
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+const SPLASH_MIN_MS = 1600;
+const startedAt = performance.now();
+
+/* Layar pembuka tampil minimal sebentar agar animasinya selesai, lalu memudar. Hanya tampil sekali per sesi. */
+function finishSplash() {
+  const root = document.documentElement;
+  const splash = document.getElementById('splash');
+  if (!splash || root.classList.contains('no-splash')) {
+    splash?.remove();
+    root.classList.add('splash-done');
+    return;
+  }
+  const remaining = Math.max(0, SPLASH_MIN_MS - (performance.now() - startedAt));
+  setTimeout(() => {
+    splash.classList.add('is-done');
+    root.classList.add('splash-done');
+    try { sessionStorage.setItem('splash-seen', '1'); } catch (error) { /* penyimpanan dinonaktifkan */ }
+    splash.addEventListener('transitionend', () => splash.remove(), { once: true });
+    setTimeout(() => splash.remove(), 1500);
+  }, remaining);
+}
 
 async function loadSections() {
   const placeholders = [...document.querySelectorAll('[data-include]')];
@@ -31,6 +52,7 @@ async function loadSections() {
   initProfile();
   initDashboard();
   initMapDialog();
+  finishSplash();
 
   const lib = await Promise.race([motionReady, wait(3000)]);
   if (lib) {
