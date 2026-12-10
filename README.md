@@ -26,6 +26,9 @@ Wadah peta disiapkan di `partials/mitigation.html` di dalam elemen `#map-slot` (
 
 ## Arah desain
 
+- Layar pembuka (splash) berisi lambang, nama desa, motto, dan bilah muat. Tampil sekali per sesi browser, memudar setelah halaman siap, dan punya penutup pengaman CSS bila skrip gagal.
+- Layout ponsel: semua kolom grid memakai `minmax(0, 1fr)` dan anak grid diberi `min-width: 0` agar tab, tabel, dan grafik tidak melebarkan halaman melewati layar. `text-size-adjust` dikunci agar ukuran teks tidak berubah di iOS/Android.
+
 - Tanpa foto stok. Identitas visual berasal dari lambang desa: hijau tua sebagai warna utama, biru (kubah) dan merah (atap) sebagai penanda data laki-laki dan perempuan.
 - Pembuka halaman bertema terang dengan bilah ringkasan data desa dan lambang desa polos tanpa efek.
 - Fraunces untuk judul agar terasa hangat dan resmi, DM Sans untuk teks dan angka agar jelas dibaca.
