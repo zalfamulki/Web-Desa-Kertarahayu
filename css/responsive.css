@@ -50,9 +50,11 @@
   .contact-title h2 { font-size: clamp(24px, 6.5vw, 30px); }
   .profile-grid, .border-and-map, .land-and-dusun, .potential-layout, .contact { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .border-and-map, .land-and-dusun { margin-top: 38px; }
-  .government { grid-template-columns: minmax(0, 1fr); row-gap: 36px; }
+  .government { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .mission { padding: 22px 18px 24px; }
+  .mission-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .panel-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .panel-grid, .mitigation-info { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .contact { padding-top: 34px; padding-bottom: 34px; gap: 16px; }
   .contact-detail { justify-self: stretch; max-width: none; }
   .mitigation { padding-top: 56px; padding-bottom: 68px; }
@@ -66,6 +68,7 @@
   .timeline li::before { left: -25px; width: 10px; height: 10px; }
 
   .dusun-options { gap: 8px; }
+  .compare-picker { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .dusun-options label { padding: 11px 12px 12px; }
   .dc-name { font-size: 13.5px; }
   .dc-num { font-size: 22px; }

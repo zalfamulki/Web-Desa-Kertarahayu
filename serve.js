@@ -16,7 +16,10 @@ http.createServer((request, response) => {
   const target = pathname.endsWith('/') ? path.join(file, 'index.html') : file;
   fs.readFile(target, (error, data) => {
     if (error) { response.writeHead(error.code === 'ENOENT' ? 404 : 500).end('File not found'); return; }
-    response.writeHead(200, { 'Content-Type': types[path.extname(target)] || 'application/octet-stream' });
+    response.writeHead(200, {
+      'Content-Type': types[path.extname(target)] || 'application/octet-stream',
+      'Cache-Control': 'no-store'
+    });
     response.end(request.method === 'HEAD' ? undefined : data);
   });
 }).listen(port, '127.0.0.1', () => console.log('Desa Kertarahayu tersedia di http://localhost:' + port));

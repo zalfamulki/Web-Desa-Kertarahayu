@@ -41,7 +41,7 @@
 .tabs button[aria-selected="true"] { color: var(--green-dark); }
 .tab-indicator { position: absolute; left: 0; top: 0; width: 0; height: 3px; background: var(--accent); pointer-events: none; }
 
-.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.panel-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
 .card-wide { grid-column: 1 / -1; }
 .scope-note { font-size: 14px; background: #fff7dc; border: 1px solid #e8d58a; color: #4a3d0a; padding: 10px 14px; border-radius: var(--radius); margin: 8px 0 14px; }
 .scope-note .link-button { color: #4a3d0a; margin-left: 6px; }
@@ -107,3 +107,12 @@ li.bar-row:hover { background: #eef4ef; }
 .figure-row:last-child { border-bottom: 0; }
 .figure-row dt { color: #2b3a31; }
 .figure-row dd { font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* Perbandingan antar dusun */
+.compare-picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 18px; }
+.compare-field { display: flex; flex-direction: column; gap: 6px; }
+.compare-field label { font-size: 13px; font-weight: 600; color: var(--muted); }
+.compare-field select { min-height: 44px; padding: 0 14px; border: 1px solid #9db0a2; border-radius: var(--radius); background: var(--white); color: var(--green-dark); font: 600 15px var(--body); }
+.compare-field select:hover { border-color: var(--green-dark); }
+.compare-summary { padding: 14px 16px; background: #eef5f0; border-left: 3px solid var(--green); border-radius: var(--radius); font-size: 15px; color: var(--ink); margin-bottom: 16px; }
+.compare-table .cmp-diff { color: var(--accent-dark); font-weight: 600; font-size: 14px; }

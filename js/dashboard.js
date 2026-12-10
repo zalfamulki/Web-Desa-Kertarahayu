@@ -9,10 +9,11 @@ const TABS = [
   { id: 'penduduk', label: 'Penduduk' },
   { id: 'keluarga', label: 'Keluarga' },
   { id: 'ekonomi', label: 'Ekonomi dan pendidikan' },
-  { id: 'sarana', label: 'Sarana dan ternak' }
+  { id: 'sarana', label: 'Sarana dan ternak' },
+  { id: 'bandingkan', label: 'Perbandingan dusun' }
 ];
 
-const state = { dusun: 'all', tab: 'penduduk' };
+const state = { dusun: 'all', tab: 'penduduk', compareA: 'anggalasan', compareB: 'cicongkok' };
 const TOTAL_PENDUDUK = summarize('all').jml;
 const PYRAMID_HINT = 'Arahkan kursor atau fokus pada satu baris untuk melihat rincian kelompok umur.';
 
@@ -178,7 +179,97 @@ function panelSarana() {
     </div>`;
 }
 
-const PANELS = { penduduk: panelPenduduk, keluarga: panelKeluarga, ekonomi: panelEkonomi, sarana: panelSarana };
+function panelBandingkan() {
+  const a = summarize(state.compareA);
+  const b = summarize(state.compareB);
+  const options = selected => dusun.map(d =>
+    `<option value="${d.id}"${d.id === selected ? ' selected' : ''}>Dusun ${d.nama}</option>`).join('');
+
+  const picker = `
+    <div class="compare-picker">
+      <div class="compare-field">
+        <label for="cmp-a">Wilayah pertama</label>
+        <select id="cmp-a" data-cmp="compareA">${options(state.compareA)}</select>
+      </div>
+      <div class="compare-field">
+        <label for="cmp-b">Wilayah pembanding</label>
+        <select id="cmp-b" data-cmp="compareB">${options(state.compareB)}</select>
+      </div>
+    </div>`;
+
+  if (state.compareA === state.compareB) {
+    return `
+      <div class="panel-grid">
+        <section class="card card-wide" aria-labelledby="h-bandingkan">
+          <h3 id="h-bandingkan">Perbandingan antar dusun</h3>
+          <p class="card-hint">Pilih dua dusun berbeda untuk melihat perbedaan jumlah penduduk, keluarga, dan luas wilayahnya secara berdampingan.</p>
+          ${picker}
+          <p class="scope-note">Silakan pilih dua dusun yang berbeda agar perbandingannya dapat ditampilkan.</p>
+        </section>
+      </div>`;
+  }
+
+  const haA = a.luasM2 / 1e4, haB = b.luasM2 / 1e4;
+  const densA = a.jml / (a.luasM2 / 1e6), densB = b.jml / (b.luasM2 / 1e6);
+  const biggerPop = a.jml >= b.jml ? [a, b] : [b, a];
+  const biggerArea = haA >= haB ? [a, haA - haB] : [b, haB - haA];
+  const summaryText = `Dusun ${biggerPop[0].nama} memiliki ${fmt(biggerPop[0].jml - biggerPop[1].jml)} jiwa lebih banyak dibandingkan Dusun ${biggerPop[1].nama}, sedangkan wilayah terluas di antara keduanya adalah Dusun ${biggerArea[0].nama} dengan selisih ${fmtDec(biggerArea[1])} hektare.`;
+
+  const diffText = (va, vb, unit, dec = 0) => {
+    const d = Math.abs(va - vb);
+    if (d === 0) return 'Sama';
+    const leader = va > vb ? a.nama : b.nama;
+    return `${leader} +${dec ? fmtDec(d, dec) : fmt(d)}${unit ? ' ' + unit : ''}`;
+  };
+
+  const rows = [
+    ['Kepala wilayah', a.kepalaWilayah, b.kepalaWilayah, ''],
+    ['Jumlah penduduk', `${fmt(a.jml)} jiwa`, `${fmt(b.jml)} jiwa`, diffText(a.jml, b.jml, 'jiwa')],
+    ['Laki-laki / Perempuan', `${fmt(a.l)} / ${fmt(a.p)}`, `${fmt(b.l)} / ${fmt(b.p)}`, ''],
+    ['Kepala keluarga', `${fmt(a.kk)} KK`, `${fmt(b.kk)} KK`, diffText(a.kk, b.kk, 'KK')],
+    ['Rata-rata anggota per keluarga', `${fmtDec(a.anggotaPerKK)} jiwa`, `${fmtDec(b.anggotaPerKK)} jiwa`, ''],
+    ['Penduduk wajib KTP', `${fmt(a.ktp)} jiwa`, `${fmt(b.ktp)} jiwa`, diffText(a.ktp, b.ktp, 'jiwa')],
+    ['Luas wilayah', `${fmtDec(haA)} ha`, `${fmtDec(haB)} ha`, diffText(haA, haB, 'ha', 1)],
+    ['Kepadatan penduduk', `${fmt(Math.round(densA))} jiwa/km²`, `${fmt(Math.round(densB))} jiwa/km²`, diffText(Math.round(densA), Math.round(densB), 'jiwa/km²')],
+    ['Pembagian wilayah', `${a.rw} RW, ${a.rt} RT`, `${b.rw} RW, ${b.rt} RT`, ''],
+    ['Rasio jenis kelamin', `${fmtDec(a.rasioJK, 2)}`, `${fmtDec(b.rasioJK, 2)}`, ''],
+    ['Rasio ketergantungan', `${fmtDec(a.rasioTanggungan, 2)}%`, `${fmtDec(b.rasioTanggungan, 2)}%`, '']
+  ].map(([label, va, vb, note]) =>
+    `<tr><th scope="row">${label}</th><td>${va}</td><td>${vb}</td><td class="cmp-diff">${note}</td></tr>`).join('');
+
+  return `
+    <div class="panel-grid">
+      <section class="card card-wide" aria-labelledby="h-bandingkan">
+        <h3 id="h-bandingkan">Perbandingan antar dusun</h3>
+        <p class="card-hint">Pilih dua dusun untuk melihat perbedaan penduduk, keluarga, dan kondisi wilayah secara berdampingan.</p>
+        ${picker}
+        <p class="compare-summary">${summaryText}</p>
+        <div class="table-scroll">
+          <table class="data-table compare-table">
+            <thead>
+              <tr>
+                <th scope="col">Indikator</th>
+                <th scope="col">Dusun ${a.nama}</th>
+                <th scope="col">Dusun ${b.nama}</th>
+                <th scope="col">Selisih</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="h-cmp-pop">
+        <h3 id="h-cmp-pop">Jumlah penduduk</h3>
+        ${bars([[`Dusun ${a.nama}`, a.jml], [`Dusun ${b.nama}`, b.jml]], { unit: 'jiwa' })}
+      </section>
+      <section class="card" aria-labelledby="h-cmp-area">
+        <h3 id="h-cmp-area">Luas wilayah</h3>
+        ${bars([[`Dusun ${a.nama}`, Number(haA.toFixed(1))], [`Dusun ${b.nama}`, Number(haB.toFixed(1))]], { unit: 'ha' })}
+      </section>
+    </div>`;
+}
+
+const PANELS = { penduduk: panelPenduduk, keluarga: panelKeluarga, ekonomi: panelEkonomi, sarana: panelSarana, bandingkan: panelBandingkan };
 
 /* ---------- Interaksi pada isi panel ---------- */
 
@@ -294,6 +385,12 @@ export function initDashboard() {
     filter.addEventListener('change', event => setDusun(event.target.value));
     panel.addEventListener('click', event => {
       if (event.target.closest('[data-reset-filter]')) setDusun('all');
+    });
+    panel.addEventListener('change', event => {
+      const select = event.target.closest('[data-cmp]');
+      if (!select) return;
+      state[select.dataset.cmp] = select.value;
+      renderPanel();
     });
     tabs.addEventListener('click', event => {
       const tab = event.target.closest('[role="tab"]');

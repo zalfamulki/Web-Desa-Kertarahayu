@@ -68,6 +68,18 @@
 .map-empty { text-align: center; padding: 32px 24px; max-width: 420px; border: 2px dashed #b4c4b8; border-radius: 10px; background: var(--white); }
 .map-empty h3 { font: 500 24px/1.25 var(--display); color: var(--green-dark); letter-spacing: -.01em; }
 .map-empty p { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.mitigation-info { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; margin-top: 28px; align-items: stretch; }
+.mitigation-info .card, .land-and-dusun .card { display: flex; flex-direction: column; }
+.emergency-list { display: flex; flex-direction: column; flex: 1; }
+.emergency-list > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.emergency-list > div:last-child { border-bottom: 0; padding-bottom: 0; margin-top: auto; }
+.emergency-list dt { font-size: 14px; color: var(--muted); }
+.emergency-list dd { font-weight: 600; color: var(--ink); font-size: 15px; }
+.emergency-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--green-dark); font-weight: 700; font-variant-numeric: tabular-nums; border-bottom: 1px solid #9db4a5; }
+.emergency-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+.emergency-short { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.mitigation-note { margin-top: auto; padding: 14px 16px; background: var(--paper); border-radius: var(--radius); border: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+.mitigation-info .spec { margin-bottom: 18px; }
 
 /* Tabel */
 .table-scroll { overflow-x: auto; margin-top: 12px; }
@@ -87,10 +99,10 @@
 .leaders .data-table tbody tr:last-child th, .leaders .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table tr.current th, .data-table tr.current td { background: var(--sunk); font-weight: 600; }
 
-/* Misi */
-.mission-list { counter-reset: misi; }
-.mission-list li { counter-increment: misi; display: grid; grid-template-columns: 34px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--line); }
-.mission-list li::before { content: counter(misi); font: 500 18px/1.5 var(--display); color: var(--green); }
+/* Misi: dua kolom ringkas dalam kartu putih agar ringkas dan nyaman dibaca */
+.mission-list { counter-reset: misi; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; }
+.mission-list li { counter-increment: misi; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: baseline; padding: 10px 12px; background: #f8faf8; border: 1px solid #e4ece6; border-radius: var(--radius); font-size: 14px; line-height: 1.5; color: var(--ink); }
+.mission-list li::before { content: counter(misi); font: 600 15px/1 var(--display); color: var(--accent-dark); text-align: center; }
 
 /* Struktur organisasi */
 .structure h3 { margin-bottom: 18px; }
