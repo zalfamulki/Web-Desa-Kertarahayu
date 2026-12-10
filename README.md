@@ -2,13 +2,17 @@
 
 Situs informasi Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya. Dibangun dengan HTML, CSS, dan JavaScript tanpa framework.
 
-## Menjalankan situs
+## Menjalankan dan membangun situs
 
-HTML dimuat dari folder `partials`, jadi jalankan melalui server lokal dari folder proyek:
+Setelah mengubah berkas di `partials/` atau `index.template.html`, gabungkan ulang `index.html` dengan:
+
+    node build.js
+
+Untuk meninjau situs secara lokal:
 
     node serve.js
 
-Lalu buka http://localhost:8000.
+Lalu buka http://localhost:8000. Karena `index.html` sudah berisi seluruh bagian halaman secara utuh, situs siap langsung dipublikasikan ke hosting statis seperti GitHub Pages atau Vercel.
 
 ## Struktur
 

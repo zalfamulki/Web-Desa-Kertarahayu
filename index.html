@@ -4,10 +4,46 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0f3b2c">
-  <meta name="description" content="Sistem informasi Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya: profil, pemerintahan, data kependudukan, potensi, dan kontak kantor desa.">
-  <title>Desa Kertarahayu | Jatiwaras, Tasikmalaya</title>
+  <meta name="robots" content="index, follow">
+  <meta name="description" content="Sistem informasi resmi Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya: profil wilayah, pemerintahan, data kependudukan, potensi desa, peta mitigasi bencana, dan kontak kantor desa.">
+  <title>Desa Kertarahayu | Sistem Informasi Desa, Jatiwaras, Tasikmalaya</title>
+  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/logo.png">
+
+  <!-- Pratinjau tautan WhatsApp, Facebook, dan media sosial (Open Graph & Twitter Card) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Sistem Informasi Desa Kertarahayu">
+  <meta property="og:title" content="Desa Kertarahayu | Kecamatan Jatiwaras, Kabupaten Tasikmalaya">
+  <meta property="og:description" content="Profil wilayah, struktur pemerintahan, dasbor data kependudukan, potensi desa, dan peta mitigasi bencana Desa Kertarahayu.">
+  <meta property="og:image" content="assets/og-banner.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Lambang dan identitas resmi Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Desa Kertarahayu | Kecamatan Jatiwaras, Kabupaten Tasikmalaya">
+  <meta name="twitter:description" content="Profil wilayah, struktur pemerintahan, dasbor data kependudukan, potensi desa, dan peta mitigasi bencana Desa Kertarahayu.">
+  <meta name="twitter:image" content="assets/og-banner.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "GovernmentOrganization",
+    "name": "Pemerintah Desa Kertarahayu",
+    "description": "Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya, Jawa Barat.",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Dusun Cicariu",
+      "addressLocality": "Jatiwaras",
+      "addressRegion": "Tasikmalaya, Jawa Barat",
+      "addressCountry": "ID"
+    },
+    "logo": "assets/logo.png"
+  }
+  </script>
+
   <script>try { if (sessionStorage.getItem('splash-seen')) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
-  <link rel="icon" href="logo.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -20,7 +56,12 @@
 <body>
   <div class="splash" id="splash" role="status" aria-live="polite">
     <div class="splash-inner">
-      <div class="splash-mark"><img src="logo.jpg" width="422" height="461" alt="Lambang Desa Kertarahayu"></div>
+      <div class="splash-mark">
+        <picture>
+          <source srcset="assets/logo.webp" type="image/webp">
+          <img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu">
+        </picture>
+      </div>
       <p class="splash-name">Desa <em>Kertarahayu</em></p>
       <p class="splash-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
       <div class="splash-bar" aria-hidden="true"><span></span></div>
@@ -28,17 +69,302 @@
     </div>
   </div>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
-  <div data-include="partials/header.html" class="include-loading" role="status">Memuat navigasi desa...</div>
+  <header class="site-header">
+    <a class="brand" href="#beranda" aria-label="Beranda Desa Kertarahayu">
+      <span class="brand-mark"><picture><source srcset="assets/logo.webp" type="image/webp"><img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu"></picture></span>
+      <span class="brand-copy"><strong>Desa <em>Kertarahayu</em></strong><small>Jatiwaras, Tasikmalaya</small></span>
+    </a>
+    <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+      <div class="nav-links">
+        <a href="#profil">Profil</a>
+        <a href="#pemerintahan">Pemerintahan</a>
+        <a href="#data">Data desa</a>
+        <a href="#potensi">Potensi</a>
+        <a href="#mitigasi">Peta mitigasi</a>
+      </div>
+      <a class="nav-contact" href="#kontak">Kantor desa</a>
+    </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
+  </header>
   <main id="konten">
-    <div data-include="partials/hero.html" class="include-loading" role="status">Memuat informasi desa...</div>
-    <div data-include="partials/profile.html" class="include-loading" role="status">Memuat profil desa...</div>
-    <div data-include="partials/government.html" class="include-loading" role="status">Memuat data pemerintahan...</div>
-    <div data-include="partials/dashboard.html" class="include-loading" role="status">Memuat data desa...</div>
-    <div data-include="partials/potential.html" class="include-loading" role="status">Memuat informasi potensi...</div>
-    <div data-include="partials/mitigation.html" class="include-loading" role="status">Memuat peta mitigasi...</div>
-    <div data-include="partials/contact.html" class="include-loading" role="status">Memuat kontak desa...</div>
+    <section class="hero" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-top">
+        <div class="hero-copy">
+          <p class="hero-kicker">Kecamatan Jatiwaras, Kabupaten Tasikmalaya</p>
+          <h1 id="hero-title">Desa<br>Kertarahayu</h1>
+          <p class="hero-intro">Sistem informasi resmi Pemerintah Desa Kertarahayu. Memuat profil wilayah, susunan pemerintahan, data kependudukan, dan potensi desa.</p>
+        </div>
+        <div class="hero-emblem">
+          <picture>
+            <source srcset="assets/logo.webp" type="image/webp">
+            <img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu: kubah masjid biru di depan pohon palem, rumah beratap merah, padi, dan kapas" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
+
+      <div class="hero-bar" aria-label="Ringkasan data Desa Kertarahayu">
+        <div class="hero-stats">
+          <a class="hero-stat" href="#data"><span>Penduduk</span><strong>3.663 jiwa</strong></a>
+          <a class="hero-stat" href="#data"><span>Kepala keluarga</span><strong>1.217 KK</strong></a>
+          <a class="hero-stat" href="#profil"><span>Wilayah</span><strong>4 dusun, 19 RT</strong></a>
+          <a class="hero-stat" href="#profil"><span>Luas wilayah</span><strong>6,28 km²</strong></a>
+        </div>
+        <a class="button-primary hero-cta" href="#data">Buka data desa</a>
+      </div>
+
+      <div class="hero-foot">
+        <p class="hero-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
+        <a class="text-link" href="#pemerintahan">Lihat pemerintahan desa</a>
+      </div>
+    </section>
+    <section class="profile section-wrap" id="profil" aria-labelledby="profile-title">
+      <div class="section-head">
+        <h2 id="profile-title">Profil Desa Kertarahayu</h2>
+        <p class="lead">Kertarahayu adalah desa termuda di Kecamatan Jatiwaras, hasil pemekaran dari Desa Kersagalih. Desa ini tergabung dalam kerja sama antardesa Kawasan Pancamandala.</p>
+      </div>
+
+      <div class="profile-grid">
+        <div class="profile-history">
+          <h3>Sejarah</h3>
+          <p>Desa Kersagalih adalah desa induk dari tiga desa yang ada sekarang: Kertarahayu, Mandalamekar, dan Mandalahurip, yang lahir dari pemekaran berikutnya. Proses pemekaran Kertarahayu dipelopori Bapak Surachmat.</p>
+          <ol class="timeline">
+            <li><time datetime="1982">1982</time><span>Proses pemekaran Desa Kertarahayu dimulai.</span></li>
+            <li><time datetime="2002-11-28">28 November 2002</time><span>Bupati Tasikmalaya meresmikan Kertarahayu sebagai desa. Pemerintahan sementara berkantor di Madrasah Diniyah Mathlaul Huda, Dusun Anggalasan, lalu pindah ke rumah Bapak Soleh yang berdekatan.</span></li>
+            <li><time datetime="2004">2004</time><span>Warga bermusyawarah membangun kantor desa dengan dana swadaya setiap kepala keluarga sesuai kemampuan.</span></li>
+            <li><time datetime="2005">2005</time><span>Pembangunan kantor desa dimulai di Dusun Cicariu, di atas tanah desa hasil tukar guling dengan tanah warga.</span></li>
+            <li><time datetime="2006-03">Maret 2006</time><span>Pemerintah desa pindah ke kantor yang baru.</span></li>
+          </ol>
+        </div>
+
+        <div class="profile-region">
+          <h3>Letak dan wilayah</h3>
+          <dl class="spec">
+            <div><dt>Posisi</dt><dd>Sebelah utara ibu kota Kecamatan Jatiwaras</dd></div>
+            <div><dt>Jarak ke ibu kota kecamatan</dt><dd>7 km</dd></div>
+            <div><dt>Jarak ke ibu kota kabupaten</dt><dd>30 km</dd></div>
+            <div><dt>Jarak ke ibu kota provinsi</dt><dd>sekitar 235 km</dd></div>
+            <div><dt>Ketinggian</dt><dd>500 sampai 700 meter di atas permukaan laut</dd></div>
+            <div><dt>Suhu rata-rata</dt><dd>25 sampai 28 °C</dd></div>
+            <div><dt>Luas wilayah</dt><dd>6,28 km² (628 ha)</dd></div>
+          </dl>
+          <h4>Bentang alam</h4>
+          <div class="landform" role="img" aria-label="Bentang alam: dataran 40 persen, bukit 40 persen, pegunungan 20 persen">
+            <span class="landform-plain" style="flex:40"></span><span class="landform-hill" style="flex:40"></span><span class="landform-mountain" style="flex:20"></span>
+          </div>
+          <p class="landform-legend"><span><i class="key landform-plain"></i>Dataran 40%</span><span><i class="key landform-hill"></i>Bukit 40%</span><span><i class="key landform-mountain"></i>Pegunungan 20%</span></p>
+        </div>
+      </div>
+
+      <div class="border-and-map">
+        <div class="borders">
+          <h3>Batas wilayah</h3>
+          <dl class="spec">
+            <div><dt>Utara</dt><dd>Desa Banjarwaringin dan Desa Mandalawangi, Kecamatan Salopa</dd></div>
+            <div><dt>Timur</dt><dd>Desa Mandalahayu, Kecamatan Salopa, dan Desa Tanjungbarang, Kecamatan Cikatomas</dd></div>
+            <div><dt>Selatan</dt><dd>Desa Mandalamekar dan Desa Mandalahurip, Kecamatan Jatiwaras</dd></div>
+            <div><dt>Barat</dt><dd>Desa Kersagalih dan Desa Ciwarak, Kecamatan Jatiwaras</dd></div>
+          </dl>
+        </div>
+        <figure class="map-figure">
+          <picture>
+            <source srcset="assets/peta-desa.webp" type="image/webp">
+            <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
+          </picture>
+          <figcaption>
+            <span>Peta dasar wilayah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
+            <button type="button" class="button-secondary" id="map-open" data-dialog-open="map-dialog">Perbesar peta</button>
+          </figcaption>
+        </figure>
+      </div>
+
+      <dialog class="map-dialog" id="map-dialog" aria-label="Peta dasar wilayah Desa Kertarahayu">
+        <button type="button" class="dialog-close" data-close>Tutup peta</button>
+        <picture>
+          <source srcset="assets/peta-desa.webp" type="image/webp">
+          <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu ukuran penuh" loading="lazy">
+        </picture>
+      </dialog>
+
+      <div class="land-and-dusun">
+        <div class="card">
+          <h3>Peruntukan lahan</h3>
+          <div id="lahan-chart"></div>
+        </div>
+        <div class="card">
+          <h3>Empat dusun</h3>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead><tr><th scope="col">Dusun</th><th scope="col">Luas (ha)</th><th scope="col">RW</th><th scope="col">RT</th><th scope="col">Penduduk</th><th scope="col">Kepala wilayah</th></tr></thead>
+              <tbody id="dusun-body"></tbody>
+              <tfoot id="dusun-foot"></tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="government section-wrap" id="pemerintahan" aria-labelledby="gov-title">
+      <div class="section-head">
+        <h2 id="gov-title">Pemerintahan Desa</h2>
+        <p class="lead">Arah pembangunan, susunan perangkat, dan riwayat kepemimpinan Pemerintah Desa Kertarahayu.</p>
+      </div>
+
+      <div class="vision">
+        <h3>Visi 2021–2027</h3>
+        <blockquote>Terwujudnya Desa Kertarahayu yang bertakwa, berakhlakul karimah, berbudaya, dan mandiri menuju desa yang maju dan sejahtera.</blockquote>
+        <p>Visi ini disusun secara partisipatif dari tingkat dusun, RW, RT, hingga desa. Desa juga bercita-cita meraih predikat “Harmonis dalam Etnis” dan maju dalam pembangunan menuju “Jatiwaras Bangkit”.</p>
+      </div>
+
+      <div class="mission">
+        <h3>Misi</h3>
+        <ol class="mission-list">
+          <li>Mereformasi sistem kinerja aparatur pemerintahan desa untuk meningkatkan kualitas pelayanan masyarakat.</li>
+          <li>Mengoptimalkan peran dan partisipasi masyarakat dalam membangun desa.</li>
+          <li>Meningkatkan mutu pelayanan kesehatan melalui program desa sehat.</li>
+          <li>Meningkatkan kualitas pendidikan formal dan nonformal melalui gerakan kampung cerdas.</li>
+          <li>Mengoptimalkan hasil produksi pertanian dan peternakan melalui program mandiri perdesaan.</li>
+          <li>Meningkatkan kesadaran hukum melalui program masyarakat sadar hukum.</li>
+          <li>Mewujudkan sistem usaha mandiri melalui pengembangan Badan Usaha Milik Desa (BUMDes).</li>
+          <li>Menanamkan nilai religius dan kearifan lokal melalui pengembangan nilai spiritual dan adat istiadat.</li>
+          <li>Mengedepankan kejujuran dan musyawarah mufakat dalam kehidupan sehari-hari, baik dengan pemerintah maupun sesama warga.</li>
+          <li>Menjalin kemitraan dengan investor atau pihak ketiga untuk menggali potensi alam desa demi kesejahteraan warga.</li>
+          <li>Meningkatkan kualitas infrastruktur untuk menunjang kegiatan ekonomi warga.</li>
+          <li>Mengoptimalkan fungsi lembaga desa agar program pembangunan berjalan berkualitas.</li>
+          <li>Meningkatkan sarana dan prasarana kegiatan kepemudaan, termasuk Karang Taruna.</li>
+        </ol>
+      </div>
+
+      <div class="structure">
+        <h3>Struktur organisasi</h3>
+        <figure class="org-figure">
+          <picture>
+            <source srcset="assets/struktur-organisasi.webp" type="image/webp">
+            <img src="assets/struktur-organisasi.jpg" width="1628" height="877" alt="Bagan Struktur Organisasi Pemerintah Desa Kertarahayu: Kepala Desa H. Holis Marwan, Sekretaris Desa Usep Endang Rahayu, tiga Kasi, tiga Kaur, Staf Umum Desa, dan empat Kepala Wilayah" loading="lazy">
+          </picture>
+          <figcaption>
+            <span>Struktur Organisasi Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
+            <button type="button" class="button-secondary" data-dialog-open="org-dialog">Perbesar bagan</button>
+          </figcaption>
+        </figure>
+        <dialog class="map-dialog" id="org-dialog" aria-label="Struktur Organisasi Pemerintah Desa Kertarahayu">
+          <button type="button" class="dialog-close" data-close>Tutup bagan</button>
+          <picture>
+            <source srcset="assets/struktur-organisasi.webp" type="image/webp">
+            <img src="assets/struktur-organisasi.jpg" width="1628" height="877" alt="Bagan Struktur Organisasi Pemerintah Desa Kertarahayu ukuran penuh" loading="lazy">
+          </picture>
+        </dialog>
+      </div>
+
+      <div class="leaders">
+        <h3>Riwayat kepala desa</h3>
+        <div class="table-scroll">
+        <table class="data-table">
+          <thead><tr><th scope="col">Periode</th><th scope="col">Nama</th><th scope="col">Jabatan</th></tr></thead>
+          <tbody>
+            <tr><td>2002</td><th scope="row">Surachmat</th><td>Penjabat sementara</td></tr>
+            <tr><td>2002–2003</td><th scope="row">Farid</th><td>Penjabat sementara</td></tr>
+            <tr><td>2003–2008</td><th scope="row">Farid</th><td>Kepala desa</td></tr>
+            <tr><td>2008–2009</td><th scope="row">I. Wildan Nurjamil</th><td>Pelaksana harian</td></tr>
+            <tr><td>2009–2015</td><th scope="row">Farid</th><td>Kepala desa</td></tr>
+            <tr><td>2015–2021</td><th scope="row">Jajang Iskandar</th><td>Kepala desa</td></tr>
+            <tr class="current"><td>2021 sampai sekarang</td><th scope="row">H. Holis Marwan</th><td>Kepala desa</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </section>
+    <section class="data section-wrap" id="data" aria-labelledby="data-title">
+      <div class="section-head">
+        <h2 id="data-title">Data Desa</h2>
+        <p class="lead">Kependudukan, keluarga, ekonomi, dan sarana Desa Kertarahayu per Semester I 2026. Pilih dusun untuk melihat angka wilayahnya.</p>
+      </div>
+      <div class="dash" id="dash">
+        <p class="include-loading" role="status">Memuat data desa...</p>
+      </div>
+      <p class="data-foot">Pembaruan data: Semester I 2026 (Januari sampai Juni). Penduduk dihitung dari data registrasi desa.</p>
+    </section>
+    <section class="potential section-wrap" id="potensi" aria-labelledby="potential-title">
+      <div class="section-head">
+        <h2 id="potential-title">Potensi Desa</h2>
+        <p class="lead">Pertanian menjadi penyumbang terbesar perekonomian desa. Industri rumahan dan embung melengkapi sumber penghidupan dan ruang rekreasi warga.</p>
+      </div>
+      <div class="potential-layout">
+        <article class="potential-primary">
+          <h3>Pertanian dan peternakan</h3>
+          <p>Lahan perkebunan seluas 245,8 ha dan persawahan 122,9 ha menjadi dasar ekonomi warga. Di bidang peternakan tercatat 886 domba, 151 sapi, 45 kambing, 4 kerbau, serta 2.525 ayam dan 18 bebek.</p>
+          <p>Program mandiri perdesaan diarahkan untuk mengoptimalkan hasil produksi pertanian dan peternakan.</p>
+        </article>
+        <div class="potential-secondary">
+          <article class="potential-item">
+            <h3>Industri rumahan</h3>
+            <p>Warga memproduksi pakaian mukena, makanan opak, sale pisang, anyaman bambu, dan olahan buah. Keterampilan tangan berupa makanan kecil juga dikerjakan di rumah-rumah warga.</p>
+          </article>
+          <article class="potential-item">
+            <h3>Embung desa</h3>
+            <p>Embung dibangun sebagai tempat berwisata bagi warga dan pengunjung dari luar desa. Wisata alam dan budaya Kertarahayu belum dikembangkan secara penuh, sehingga embung menjadi satu-satunya lokasi wisata yang sudah tersedia.</p>
+          </article>
+          <article class="potential-item">
+            <h3>BUMDes</h3>
+            <p>Pengembangan Badan Usaha Milik Desa menjadi misi desa untuk mewujudkan sistem usaha yang mandiri.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="mitigation section-wrap" id="mitigasi" aria-labelledby="mitigation-title">
+      <div class="section-head">
+        <h2 id="mitigation-title">Peta Mitigasi Bencana</h2>
+        <p class="lead">Area ini disiapkan untuk menampilkan peta mitigasi bencana alam Desa Kertarahayu dengan dukungan perbesaran agar detail wilayah mudah dibaca.</p>
+      </div>
+
+      <!--
+        WADAH PETA: ganti elemen .map-empty di dalam #map-slot dengan tag <img> peta mitigasi Anda
+        (misal: <img src="assets/peta-mitigasi.jpg" width="1600" height="900" alt="Peta mitigasi bencana Desa Kertarahayu">).
+        Kontrol zoom (+ / - / Reset / Layar penuh) akan aktif secara otomatis begitu gambar dipasang.
+      -->
+      <div class="map-viewer" data-zoom-viewer>
+        <div class="map-toolbar">
+          <span class="map-toolbar-title">Peta mitigasi bencana alam</span>
+          <div class="zoom-controls" role="group" aria-label="Kontrol perbesaran peta mitigasi">
+            <button type="button" class="zoom-btn" data-zoom-out aria-label="Perkecil peta" disabled>−</button>
+            <span class="zoom-level" data-zoom-level aria-live="polite">100%</span>
+            <button type="button" class="zoom-btn" data-zoom-in aria-label="Perbesar peta" disabled>+</button>
+            <button type="button" class="zoom-btn zoom-reset" data-zoom-reset disabled>Reset</button>
+            <button type="button" class="button-secondary zoom-full" data-dialog-open="mitigation-dialog" disabled>Layar penuh</button>
+          </div>
+        </div>
+        <div class="map-slot" id="map-slot" data-zoom-stage role="region" aria-label="Wadah peta mitigasi bencana alam Desa Kertarahayu">
+          <div class="map-empty">
+            <h3>Peta belum tersedia</h3>
+            <p>Peta mitigasi bencana alam akan ditampilkan di area ini. Setelah gambar dipasang, tombol perbesaran akan aktif otomatis.</p>
+          </div>
+        </div>
+      </div>
+
+      <dialog class="map-dialog" id="mitigation-dialog" aria-label="Peta mitigasi bencana alam Desa Kertarahayu">
+        <button type="button" class="dialog-close" data-close>Tutup peta</button>
+        <img src="" alt="Peta mitigasi bencana alam Desa Kertarahayu ukuran penuh">
+      </dialog>
+    </section>
+    <section class="contact section-wrap" id="kontak" aria-labelledby="contact-title">
+      <div class="contact-title">
+        <h2 id="contact-title">Kantor Desa</h2>
+      </div>
+      <div class="contact-detail">
+        <address>
+          <strong>Pemerintah Desa Kertarahayu</strong><br>
+          Dusun Cicariu, Kecamatan Jatiwaras<br>
+          Kabupaten Tasikmalaya, Jawa Barat
+        </address>
+        <p>Kantor desa berjarak sekitar 7 km dari ibu kota Kecamatan Jatiwaras dan 30 km dari ibu kota Kabupaten Tasikmalaya.</p>
+        <p class="contact-note">Nomor telepon, surel, dan jam pelayanan belum dipublikasikan. Untuk keperluan layanan, datang langsung ke kantor desa.</p>
+      </div>
+    </section>
   </main>
-  <div data-include="partials/footer.html" class="include-loading" role="status">Memuat footer...</div>
+  <footer class="site-footer">
+    <a class="footer-brand" href="#beranda">Pemerintah Desa Kertarahayu</a>
+    <span>Kecamatan Jatiwaras, Kabupaten Tasikmalaya.</span>
+    <a href="#beranda" class="back-top">Kembali ke atas</a>
+  </footer>
   <script type="module" src="js/app.js"></script>
 </body>
 </html>
