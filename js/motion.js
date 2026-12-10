@@ -146,5 +146,23 @@ export function initScrollProgress() {
 }
 
 export function initPress() {
-  bindPress(document, '.button-primary, .button-secondary, .nav-contact, .dialog-close, .link-button, .text-link, .tabs button, .menu-toggle');
+  bindPress(document, '.button-primary, .button-secondary, .nav-contact, .dialog-close, .link-button, .text-link, .tabs button, .menu-toggle, .zoom-btn, .hero-stat');
+}
+
+/** Gerak pegas halus saat kursor melayang di atas kartu interaktif (tidak diterapkan pada logo). */
+export function initHover() {
+  if (!lib || !window.matchMedia('(pointer: fine)').matches) return;
+  const lift = { type: 'spring', stiffness: 340, damping: 24 };
+  lib.hover('.potential-item, .hero-stat, .map-figure, .org-figure', element => {
+    lib.animate(element, { y: -3 }, lift);
+    return () => lib.animate(element, { y: 0 }, lift);
+  });
+}
+
+/** Kedalaman paralaks sangat tipis mengikuti posisi gulir pada blok sorotan utama. */
+export function initScrollDepth() {
+  if (!lib || window.innerWidth < 900) return;
+  document.querySelectorAll('.vision, .potential-primary').forEach(element => {
+    lib.scroll(lib.animate(element, { y: [14, -10] }, { ease: 'linear' }), { target: element });
+  });
 }

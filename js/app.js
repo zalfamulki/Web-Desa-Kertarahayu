@@ -2,7 +2,7 @@ import { initNavigation } from './navigation.js';
 import { initDashboard } from './dashboard.js';
 import { initProfile } from './profile.js';
 import { initMapDialog } from './map-dialog.js';
-import { loadMotion, initReveal, initScrollProgress, initPress } from './motion.js';
+import { loadMotion, initReveal, initScrollProgress, initPress, initHover, initScrollDepth } from './motion.js';
 import { initAtmosphere } from './atmosphere.js';
 
 /* Pustaka animasi dimuat bersamaan dengan bagian halaman, tetapi tidak pernah menahan tampilan. */
@@ -70,6 +70,8 @@ async function loadSections() {
   if (lib) {
     initScrollProgress();
     initReveal();
+    initHover();
+    initScrollDepth();
   }
   initPress();
 }

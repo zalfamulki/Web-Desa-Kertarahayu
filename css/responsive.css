@@ -35,8 +35,8 @@
   .hero-emblem { justify-content: flex-start; }
   .hero-emblem img { width: min(100%, 180px); }
   .hero-bar { margin-top: 28px; flex-direction: column; align-items: stretch; padding: 18px; gap: 18px; }
-  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-  .hero-stats > div { padding-left: 0; border-left: 0; }
+  .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .hero-stat { padding: 8px 10px; border-left: 0; background: #f6f9f6; }
   .hero-cta { width: 100%; }
 
   .section-wrap { padding: 64px 5%; }
