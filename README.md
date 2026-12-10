@@ -8,12 +8,11 @@ HTML dimuat dari folder `partials`, jadi jalankan melalui server lokal dari fold
 
     node serve.js
 
-Lalu buka http://localhost:8000 (beranda) dan http://localhost:8000/mitigasi.html (halaman peta mitigasi bencana).
+Lalu buka http://localhost:8000.
 
 ## Struktur
 
-- `index.html` memuat bagian halaman dari `partials/`: header, hero, profil, pemerintahan, dasbor data, potensi, kontak, dan footer.
-- `mitigasi.html` adalah halaman khusus Peta Mitigasi Bencana yang memuat `partials/mitigation.html`.
+- `index.html` memuat seluruh bagian halaman dari `partials/`: header, hero, profil, pemerintahan, dasbor data, potensi, peta mitigasi bencana, kontak, dan footer dalam satu halaman agar perpindahan menu berlangsung mulus.
 - `js/data.js` adalah satu-satunya sumber angka. Ubah data di sini dan seluruh dasbor, tabel dusun, dan grafik lahan ikut berubah.
 - `js/dashboard.js` membangun dasbor interaktif (kartu pemilih dusun dengan penanda meluncur, ringkasan angka animasi, tab dengan garis indikator, cincin komposisi, dan piramida penduduk interaktif). `js/charts.js` berisi pembuat grafik berbasis HTML dan SVG.
 - `js/motion.js` memuat pustaka Motion (mesin animasi pegas yang sama dengan Framer Motion untuk JavaScript biasa) untuk transisi panel, penanda meluncur, penghitung angka, animasi masuk saat digulir, dan garis kemajuan baca. Bila gagal dimuat atau pengguna mengaktifkan reduced motion, seluruh konten tetap tampil utuh tanpa animasi.
@@ -22,7 +21,7 @@ Lalu buka http://localhost:8000 (beranda) dan http://localhost:8000/mitigasi.htm
 
 ## Memasang peta mitigasi bencana
 
-Wadah peta disiapkan di `partials/mitigation.html` di dalam elemen `#map-slot` (`.map-slot`). Rekan tim dapat memasang gambar, `<iframe>`, atau komponen peta langsung di dalam `#map-slot` lalu menghapus `.map-empty`. Wadah sudah responsif dengan rasio 16:9 di desktop dan 4:3 di ponsel.
+Wadah peta disiapkan di `partials/mitigation.html` di dalam elemen `#map-slot` (`.map-slot`), tepat sebelum bagian Kantor Desa. Rekan tim cukup mengganti elemen `.map-empty` dengan tag `<img>` peta mitigasi; kontrol perbesaran (`−`, `+`, `Reset`, `Layar penuh`, dan klik ganda) akan aktif otomatis. Wadah sudah responsif dengan rasio 16:9 (tinggi minimal 520px di desktop) dan 4:3 di ponsel.
 
 ## Arah desain
 

@@ -106,7 +106,7 @@ h4 { font: 600 15px/1.4 var(--body); color: var(--green-dark); }
 .contact-detail { display: grid; gap: 16px; max-width: 520px; text-align: right; justify-self: end; }
 .contact address { font-style: normal; font-size: 19px; line-height: 1.55; }
 .contact-detail p { color: #e6efe8; }
-.mitigation { background: var(--paper); min-height: 70vh; }
+.mitigation { background: var(--white); border-top: 1px solid #e6e4dc; }
 .contact-note { font-size: 14px; border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 14px; }
 .contact a:hover { color: var(--yellow); }
 

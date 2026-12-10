@@ -80,8 +80,9 @@
   .pyr-head span:first-child { padding-right: 30px; }
   .pyr-head span:last-child { padding-left: 30px; }
   .map-dialog { padding: 12px; }
-  .map-dialog img { min-width: 520px; }
-  .map-slot { min-height: 260px; aspect-ratio: 4 / 3; }
+  .map-toolbar { padding: 12px 14px; }
+  .map-slot { min-height: 300px; aspect-ratio: 4 / 3; }
+  .map-empty { margin: 16px; padding: 22px 18px; }
   .vision { padding: 26px 20px; }
   .map-figure figcaption, .org-figure figcaption { padding: 12px 14px; }
 }

@@ -40,15 +40,32 @@
 .map-figure img, .org-figure img { display: block; width: 100%; }
 .org-figure img { padding: 20px; background: var(--white); }
 .map-figure figcaption, .org-figure figcaption { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; padding: 14px 18px; font-size: 14px; color: var(--muted); background: var(--paper); border-top: 1px solid var(--line); }
-.map-dialog { border: 0; padding: 16px; border-radius: var(--radius); max-width: min(94vw, 1100px); max-height: 94vh; max-height: 94dvh; background: var(--white); overflow: auto; }
-.map-dialog::backdrop { background: rgba(10, 30, 22, .72); }
-.map-dialog img { display: block; width: 100%; min-width: 640px; margin-top: 12px; }
-.dialog-close { display: flex; margin-left: auto; }
-.map-slot { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; min-height: 360px; background: var(--white); border: 2px dashed #9fb2a4; border-radius: var(--radius); display: grid; place-items: center; overflow: hidden; }
-.map-slot > iframe, .map-slot > img { display: block; width: 100%; height: 100%; border: 0; object-fit: contain; }
-.map-empty { text-align: center; padding: 24px; max-width: 360px; }
-.map-empty h2 { font: 500 24px/1.25 var(--display); color: var(--green-dark); letter-spacing: -.01em; }
-.map-empty p { margin-top: 6px; color: var(--muted); font-size: 15px; }
+.map-dialog { border: 0; padding: 16px; border-radius: 10px; width: min(94vw, 1180px); max-width: 94vw; max-height: 92vh; max-height: 92dvh; background: var(--white); overflow: hidden; }
+.map-dialog[open] { display: flex; flex-direction: column; gap: 12px; }
+.map-dialog::backdrop { background: rgba(10, 30, 22, .74); }
+.dialog-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.dialog-close { display: inline-flex; margin-left: auto; }
+.zoom-stage { flex: 1 1 auto; min-height: 0; overflow: auto; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); -webkit-overflow-scrolling: touch; }
+.zoom-stage img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.zoom-stage.is-zoomed img { cursor: zoom-out; }
+
+.map-viewer { border: 1px solid var(--line); border-radius: 12px; background: var(--white); overflow: hidden; box-shadow: 0 12px 30px -22px rgba(15, 59, 44, .22); }
+.map-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px 18px; flex-wrap: wrap; padding: 14px 20px; background: var(--paper); border-bottom: 1px solid var(--line); }
+.map-toolbar-title { font-weight: 600; font-size: 15px; color: var(--green-dark); }
+.zoom-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.zoom-btn { min-width: 44px; min-height: 44px; padding: 0 12px; border: 1px solid #8fa396; border-radius: var(--radius); background: var(--white); color: var(--green-dark); font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; transition: background-color .15s, color .15s; }
+.zoom-btn:hover:not(:disabled) { background: var(--green-dark); color: var(--white); border-color: var(--green-dark); }
+.zoom-btn:disabled, .zoom-full:disabled { opacity: .45; }
+.zoom-reset { font-size: 14px; padding: 0 14px; }
+.zoom-level { min-width: 52px; text-align: center; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
+.map-slot { width: 100%; max-width: 100%; aspect-ratio: 16 / 9; min-height: 520px; background: #f8faf8; display: grid; place-items: center; overflow: auto; -webkit-overflow-scrolling: touch; }
+.map-slot.has-map { display: block; background: var(--paper); }
+.map-slot > iframe { display: block; width: 100%; height: 100%; border: 0; }
+.map-slot > img { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.map-slot.is-zoomed > img { cursor: zoom-out; }
+.map-empty { text-align: center; padding: 32px 24px; max-width: 420px; border: 2px dashed #b4c4b8; border-radius: 10px; background: var(--white); }
+.map-empty h3 { font: 500 24px/1.25 var(--display); color: var(--green-dark); letter-spacing: -.01em; }
+.map-empty p { margin-top: 8px; color: var(--muted); font-size: 15px; }
 
 /* Tabel */
 .table-scroll { overflow-x: auto; margin-top: 12px; }
