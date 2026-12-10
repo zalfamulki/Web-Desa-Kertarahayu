@@ -49,7 +49,7 @@
 .splash-done .hero-foot { animation-delay: .24s; }
 
 /* Layar pembuka: tampil seketika dari HTML statis, hilang setelah halaman siap. Animasi pengaman CSS menutupnya bila skrip gagal. */
-.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px; background: var(--green-dark); color: var(--white); text-align: center; transition: opacity .6s ease, visibility .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1); animation: splash-failsafe .5s ease 7s forwards; }
+.splash { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; min-height: 100svh; min-height: 100dvh; padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left)); background: var(--green-dark); color: var(--white); text-align: center; transition: opacity .6s ease, visibility .6s ease, transform .6s cubic-bezier(.22, 1, .36, 1); animation: splash-failsafe .5s ease 7s forwards; }
 .splash.is-done { opacity: 0; visibility: hidden; transform: translateY(-3%); }
 .no-splash .splash { display: none; }
 .splash-inner { display: flex; flex-direction: column; align-items: center; gap: 6px; width: min(100%, 320px); }
@@ -104,13 +104,13 @@ h4 { font: 600 15px/1.4 var(--body); color: var(--green-dark); }
 .potential-item h3 { font-size: 21px; margin-bottom: 6px; color: var(--green-dark); }
 .potential-item p { color: var(--muted); }
 
-.contact { background-color: var(--green-dark); background-image: var(--contour-dark); background-size: 480px 360px; color: var(--white); display: grid; grid-template-columns: .8fr 1.2fr; gap: 8%; align-items: start; padding-top: 80px; padding-bottom: 80px; }
-.contact-title h2 { color: var(--white); }
-.contact-detail { display: grid; gap: 16px; max-width: 520px; text-align: right; justify-self: end; }
-.contact address { font-style: normal; font-size: 19px; line-height: 1.55; }
-.contact-detail p { color: #e6efe8; }
-.mitigation { background-color: #ebf1f4; background-image: var(--contour-light); background-size: 480px 360px; border-top: 1px solid #d7e2e8; }
-.contact-note { font-size: 14px; border-top: 1px solid rgba(255, 255, 255, .22); padding-top: 14px; }
+.contact { background-color: var(--green-dark); background-image: var(--contour-dark); background-size: 480px 360px; color: var(--white); display: grid; grid-template-columns: .7fr 1.3fr; gap: 6%; align-items: center; padding-top: 40px; padding-bottom: 40px; }
+.contact-title h2 { color: var(--white); font-size: clamp(26px, 2.8vw, 34px); }
+.contact-detail { display: grid; gap: 8px; max-width: 480px; text-align: right; justify-self: end; }
+.contact address { font-style: normal; font-size: 16px; line-height: 1.45; }
+.contact-detail p { color: #dce8e0; font-size: 13.5px; line-height: 1.5; }
+.mitigation { background-color: #ebf1f4; background-image: var(--contour-light); background-size: 480px 360px; border-top: 1px solid #d7e2e8; padding-top: 96px; padding-bottom: 112px; }
+.contact-note { font-size: 12.5px; color: #b9ccc0; border-top: 1px solid rgba(255, 255, 255, .18); padding-top: 10px; }
 .contact a:hover { color: var(--yellow); }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; padding: 22px 7.1%; background: var(--footer-bg); border-top: 1px solid rgba(255, 255, 255, .1); font-size: 14px; color: #b9ccc0; }
