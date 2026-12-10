@@ -73,6 +73,8 @@
   .card { padding: 20px 16px 22px; }
   .data-table { font-size: 14px; }
   .data-table th, .data-table td { padding: 10px 8px; }
+  .leaders .data-table { font-size: 14.5px; }
+  .leaders .data-table th, .leaders .data-table td { padding: 12px 12px; }
   .pyr-row { grid-template-columns: 32px minmax(0, 1fr) 54px minmax(0, 1fr) 32px; font-size: 12.5px; }
   .pyr-head { grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr); }
   .pyr-head span:first-child { padding-right: 30px; }

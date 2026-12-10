@@ -54,6 +54,16 @@ async function loadSections() {
   initMapDialog();
   finishSplash();
 
+  /* Bagian halaman dimuat secara asinkron, jadi arahkan ulang ke #hash setelah DOM lengkap. */
+  if (location.hash) {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = document.getElementById(id);
+    if (target) {
+      target.scrollIntoView({ behavior: 'instant', block: 'start' });
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'instant', block: 'start' }));
+    }
+  }
+
   const lib = await Promise.race([motionReady, wait(3000)]);
   if (lib) {
     initScrollProgress();
