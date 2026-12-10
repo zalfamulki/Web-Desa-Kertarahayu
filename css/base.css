@@ -18,6 +18,8 @@
   --muted: #4b5b52;
   --line: #d6ddd6;
   --radius: 6px;
+  --contour-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'%3E%3Cg fill='none' stroke='%23196246' stroke-opacity='0.065' stroke-width='1.2'%3E%3Cpath d='M-40 90 C 60 30, 180 150, 290 85 S 440 20, 520 75'/%3E%3Cpath d='M-40 165 C 80 105, 195 225, 315 160 S 445 100, 520 155'/%3E%3Cpath d='M-40 245 C 95 190, 210 300, 330 235 S 450 180, 520 230'/%3E%3Cpath d='M-40 325 C 110 270, 225 365, 355 310 S 460 265, 520 310'/%3E%3C/g%3E%3C/svg%3E");
+  --contour-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='360' viewBox='0 0 480 360'%3E%3Cg fill='none' stroke='%23e8be32' stroke-opacity='0.085' stroke-width='1.1'%3E%3Cpath d='M-40 90 C 60 30, 180 150, 290 85 S 440 20, 520 75'/%3E%3Cpath d='M-40 165 C 80 105, 195 225, 315 160 S 445 100, 520 155'/%3E%3Cpath d='M-40 245 C 95 190, 210 300, 330 235 S 450 180, 520 230'/%3E%3C/g%3E%3C/svg%3E");
   --display: 'Fraunces', Georgia, serif;
   --body: 'DM Sans', Arial, sans-serif;
 }

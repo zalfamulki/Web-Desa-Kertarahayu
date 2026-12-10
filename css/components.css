@@ -23,8 +23,10 @@
 .profile-region .spec, .card .spec { margin-top: 12px; }
 
 /* Garis waktu sejarah: isinya memang berurutan */
-.timeline { margin-top: 26px; border-top: 1px solid var(--line); }
-.timeline li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.timeline { margin-top: 26px; border-left: 2px solid #c9d6cc; padding-left: 22px; }
+.timeline li { position: relative; display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.timeline li::before { content: ""; position: absolute; left: -29px; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); border: 2px solid #f1eee4; }
+.timeline li:last-child { border-bottom: 0; }
 .timeline time { font: 500 17px/1.4 var(--display); color: var(--green-dark); }
 
 /* Bentang alam */

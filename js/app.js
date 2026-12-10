@@ -3,6 +3,7 @@ import { initDashboard } from './dashboard.js';
 import { initProfile } from './profile.js';
 import { initMapDialog } from './map-dialog.js';
 import { loadMotion, initReveal, initScrollProgress, initPress } from './motion.js';
+import { initAtmosphere } from './atmosphere.js';
 
 /* Pustaka animasi dimuat bersamaan dengan bagian halaman, tetapi tidak pernah menahan tampilan. */
 const motionReady = loadMotion();
@@ -52,6 +53,7 @@ async function loadSections() {
   initProfile();
   initDashboard();
   initMapDialog();
+  initAtmosphere();
   finishSplash();
 
   /* Bagian halaman dimuat secara asinkron, jadi arahkan ulang ke #hash setelah DOM lengkap. */
