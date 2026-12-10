@@ -48,9 +48,10 @@ function enhanceDialog(dialog) {
 
   const stage = document.createElement('div');
   stage.className = 'zoom-stage';
-  img.before(bar);
-  img.before(stage);
-  stage.appendChild(img);
+  const media = img.closest('picture') || img;
+  media.before(bar);
+  media.before(stage);
+  stage.appendChild(media);
 
   return bindZoom({
     img, stage,

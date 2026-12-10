@@ -47,7 +47,10 @@
       </dl>
     </div>
     <figure class="map-figure">
-      <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
+      <picture>
+        <source srcset="assets/peta-desa.webp" type="image/webp">
+        <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
+      </picture>
       <figcaption>
         <span>Peta dasar wilayah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
         <button type="button" class="button-secondary" id="map-open" data-dialog-open="map-dialog">Perbesar peta</button>
@@ -57,7 +60,10 @@
 
   <dialog class="map-dialog" id="map-dialog" aria-label="Peta dasar wilayah Desa Kertarahayu">
     <button type="button" class="dialog-close" data-close>Tutup peta</button>
-    <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu ukuran penuh">
+    <picture>
+      <source srcset="assets/peta-desa.webp" type="image/webp">
+      <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu ukuran penuh" loading="lazy">
+    </picture>
   </dialog>
 
   <div class="land-and-dusun">
