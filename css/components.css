@@ -156,6 +156,11 @@
 .cmd-foot { padding: 10px 16px; border-top: 1px solid var(--line); background: var(--paper); font-size: 12px; color: var(--muted); }
 
 /* Notifikasi Toast (UI-3) */
-.toast-stack { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 90; display: grid; gap: 8px; pointer-events: none; max-width: min(90vw, 360px); }
+.toast-stack { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(78px, calc(env(safe-area-inset-bottom) + 64px)); z-index: 90; display: grid; gap: 8px; pointer-events: none; max-width: min(90vw, 360px); }
 .toast { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 10px; background: var(--green-dark); color: var(--white); font-size: 14px; font-weight: 500; box-shadow: 0 14px 32px -12px rgba(10, 30, 22, .5); border: 1px solid rgba(255, 255, 255, .14); }
 .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); flex: none; }
+
+/* Tombol Kembali ke Atas Mengambang (UI-6) */
+.back-top-fab { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: max(20px, env(safe-area-inset-bottom)); z-index: 35; width: 46px; height: 46px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 12px; background: var(--green-dark); color: var(--white); display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 12px 26px -10px rgba(10, 30, 22, .55); opacity: 0; pointer-events: none; transform: translateY(14px); transition: opacity .25s ease, transform .3s cubic-bezier(.22, 1, .36, 1), background-color .18s; }
+.back-top-fab.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+.back-top-fab:hover { background: var(--accent); color: var(--white); }

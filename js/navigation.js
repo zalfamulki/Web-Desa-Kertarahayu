@@ -1,5 +1,4 @@
 const MENU_LABEL = { open: 'Tutup menu', closed: 'Buka menu' };
-
 const normalize = path => (path.endsWith('/') ? path + 'index.html' : path);
 
 export function initNavigation() {
@@ -30,25 +29,54 @@ export function initNavigation() {
   }, { passive: true });
 
   const header = document.querySelector('.site-header');
-  if (header) {
-    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 12);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'back-top-fab';
+  fab.setAttribute('aria-label', 'Kembali ke atas');
+  fab.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  document.body.appendChild(fab);
 
-  /* Tautan ke halaman ini ditandai. Tautan ke bagian pada halaman ini mengikuti posisi baca. */
+  fab.addEventListener('click', () => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+  });
+
+  let lockUntil = 0;
+  window.addEventListener('scrollend', () => { lockUntil = 0; }, { passive: true });
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    header?.classList.toggle('is-scrolled', y > 12);
+    fab.classList.toggle('is-visible', y > 480);
+    if (y < 240 && Date.now() >= lockUntil) {
+      nav.querySelectorAll('a[aria-current="true"]').forEach(a => a.removeAttribute('aria-current'));
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  /* Tautan ke bagian pada halaman ini: saat diklik langsung aktif tanpa menyalakan menu yang terlewati. */
   const here = normalize(location.pathname);
   const sectionLinks = new Map();
   nav.querySelectorAll('a[href]').forEach(link => {
     const url = new URL(link.getAttribute('href'), location.href);
     if (normalize(url.pathname) !== here) return;
-    if (url.hash) sectionLinks.set(url.hash.slice(1), link);
-    else link.setAttribute('aria-current', 'page');
+    if (url.hash) {
+      sectionLinks.set(url.hash.slice(1), link);
+      link.addEventListener('click', () => {
+        lockUntil = Date.now() + 900;
+        nav.querySelectorAll('a[aria-current="true"]').forEach(a => a.removeAttribute('aria-current'));
+        link.setAttribute('aria-current', 'true');
+      });
+    } else {
+      link.setAttribute('aria-current', 'page');
+    }
   });
 
   const sections = [...sectionLinks.keys()].map(id => document.getElementById(id)).filter(Boolean);
   if (!sections.length || !('IntersectionObserver' in window)) return;
   const observer = new IntersectionObserver(entries => {
+    if (Date.now() < lockUntil) return;
     entries.filter(entry => entry.isIntersecting).forEach(entry => {
       sectionLinks.forEach(link => link.removeAttribute('aria-current'));
       sectionLinks.get(entry.target.id)?.setAttribute('aria-current', 'true');

@@ -342,7 +342,7 @@ export function initDashboard() {
       const label = filter.querySelector('input:checked + label');
       if (label) slideTo(pill, { left: label.offsetLeft, top: label.offsetTop, width: label.offsetWidth, height: label.offsetHeight }, instant);
       const tab = tabs.querySelector('[aria-selected="true"]');
-      if (tab) slideTo(indicator, { left: tab.offsetLeft, top: tab.offsetTop + tab.offsetHeight - 3, width: tab.offsetWidth, height: 3 }, instant);
+      if (tab) slideTo(indicator, { left: tab.offsetLeft, top: tab.offsetTop, width: tab.offsetWidth, height: tab.offsetHeight }, instant);
     };
 
     const renderPanel = ({ tabChange = false } = {}) => {
