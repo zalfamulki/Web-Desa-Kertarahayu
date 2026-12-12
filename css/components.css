@@ -91,11 +91,16 @@
 .data-table tbody tr:hover { background: #eef4ef; }
 .data-table td:not(:first-child):not(:last-child) { font-variant-numeric: tabular-nums; }
 .data-table tfoot th, .data-table tfoot td { font-weight: 700; border-bottom: 0; background: var(--sunk); }
-.leaders { width: 100%; max-width: 960px; margin: 0 auto; }
-.leaders h3 { text-align: center; margin-bottom: 22px; }
+.dusun-table { font-size: 16px; }
+.dusun-table thead th { font-size: 14px; padding: 14px 12px; }
+.dusun-table th, .dusun-table td { padding: 16px 12px; }
+.dusun-note { margin-top: auto; padding-top: 18px; }
+.leaders { width: 100%; margin: 0 auto; }
+.leaders h3 { font-size: clamp(28px, 3vw, 36px); text-align: center; margin-bottom: 24px; }
 .leaders .table-scroll { margin-top: 0; background: var(--white); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 8px 24px -18px rgba(15, 59, 44, .18); }
-.leaders .data-table { font-size: 16px; }
-.leaders .data-table th, .leaders .data-table td { padding: 15px 22px; }
+.leaders .data-table { font-size: 17px; }
+.leaders .data-table thead th { font-size: 14.5px; padding: 16px 26px; }
+.leaders .data-table th, .leaders .data-table td { padding: 18px 26px; }
 .leaders .data-table tbody tr:last-child th, .leaders .data-table tbody tr:last-child td { border-bottom: 0; }
 .data-table tr.current th, .data-table tr.current td { background: var(--sunk); font-weight: 600; }
 
@@ -105,7 +110,7 @@
 .mission-list li::before { content: counter(misi); font: 600 15px/1 var(--display); color: var(--accent-dark); text-align: center; }
 
 /* Struktur organisasi */
-.structure h3 { margin-bottom: 18px; }
+.structure h3 { font-size: clamp(28px, 3vw, 36px); margin-bottom: 20px; }
 
 /* Pemuatan dan kegagalan */
 .dash .include-loading, .dash .include-error { padding: 24px 0; }
