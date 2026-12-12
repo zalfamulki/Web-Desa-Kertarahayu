@@ -113,7 +113,7 @@ export function initReveal() {
     ['.map-figure', null],
     ['.land-and-dusun', ':scope > .card'],
     ['.vision', ':scope > *'],
-    ['.mission-list', 'li'],
+    ['.mission-items', 'li'],
     ['.org-figure', null],
     ['.leaders', ':scope > *'],
     ['.potential-layout', '.potential-primary, .potential-item'],

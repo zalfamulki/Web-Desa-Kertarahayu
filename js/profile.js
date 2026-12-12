@@ -1,9 +1,45 @@
 import { dusun, lahan, luasWilayahM2, mataAir } from './data.js';
 import { fmt, fmtDec, bars } from './charts.js';
+import { motion } from './motion.js';
 
 const hectare = m2 => m2 / 10000;
 
+function initMissionFilter() {
+  const list = document.getElementById('mission-items');
+  const buttons = [...document.querySelectorAll('[data-mission-filter]')];
+  const counter = document.querySelector('[data-mission-count]');
+  if (!list || !buttons.length) return;
+
+  const items = [...list.querySelectorAll('li')];
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.missionFilter;
+      buttons.forEach(b => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-pressed', String(active));
+      });
+      const shown = [];
+      items.forEach(li => {
+        const match = cat === 'all' || li.dataset.cat === cat;
+        li.hidden = !match;
+        if (match) shown.push(li);
+      });
+      if (counter) {
+        counter.textContent = cat === 'all'
+          ? `Menampilkan seluruh ${items.length} misi pembangunan Desa Kertarahayu.`
+          : `Menampilkan ${shown.length} dari ${items.length} misi pada kategori terpilih.`;
+      }
+      const lib = motion();
+      if (lib && shown.length) {
+        lib.animate(shown, { opacity: [0, 1], y: [8, 0] }, { type: 'spring', duration: 0.4, bounce: 0, delay: lib.stagger(0.03) });
+      }
+    });
+  });
+}
+
 export function initProfile() {
+  initMissionFilter();
   const landChart = document.getElementById('lahan-chart');
   if (landChart) {
     const items = lahan.map(([label, m2]) => [label, Number(hectare(m2).toFixed(1))]);

@@ -63,7 +63,8 @@
   .border-and-map, .land-and-dusun { margin-top: 38px; }
   .government { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
   .mission { padding: 22px 18px 24px; }
-  .mission-list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .mission-chip { min-height: 44px; padding: 0 14px; font-size: 13.5px; }
+  .mission-items { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .timeline li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .panel-grid, .mitigation-info { grid-template-columns: minmax(0, 1fr); gap: 16px; }
   .contact { padding-top: 34px; padding-bottom: 34px; gap: 16px; }
@@ -127,6 +128,8 @@
   .map-slot { min-height: 320px; aspect-ratio: 4 / 3; }
   .map-empty { margin: 14px; padding: 20px 16px; }
   .map-empty h3 { font-size: 20px; }
+  .copy-btn { min-height: 44px; padding: 0 14px; }
+  .toast-stack { left: 50%; right: auto; transform: translateX(-50%); width: min(92vw, 340px); }
   .vision { padding: 24px 18px; }
   .vision blockquote { font-size: 22px; }
   .map-figure figcaption, .org-figure figcaption { padding: 12px 14px; gap: 10px; }

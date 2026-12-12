@@ -5,6 +5,7 @@ import { initMapDialog } from './map-dialog.js';
 import { loadMotion, initReveal, initScrollProgress, initPress, initHover, initScrollDepth } from './motion.js';
 import { initAtmosphere } from './atmosphere.js';
 import { initSearch } from './search.js';
+import { initCopyButtons } from './toast.js';
 
 /* Pustaka animasi dimuat bersamaan dengan bagian halaman, tetapi tidak pernah menahan tampilan. */
 const motionReady = loadMotion();
@@ -58,6 +59,7 @@ async function loadSections() {
   initDashboard();
   initMapDialog();
   initSearch();
+  initCopyButtons();
   initAtmosphere();
   finishSplash();
 
