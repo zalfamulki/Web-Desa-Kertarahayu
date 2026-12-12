@@ -403,6 +403,12 @@ export function initDashboard() {
       event.preventDefault();
       setTab(TABS[(moves[event.key] + TABS.length) % TABS.length].id, true);
     });
+    /* Mendukung pintasan dari Pencarian Cepat (Command Palette) untuk langsung membuka dusun/tab tertentu. */
+    window.addEventListener('desa:navigate', event => {
+      const { dusun: nextDusun, tab: nextTab } = event.detail || {};
+      if (nextDusun) setDusun(nextDusun);
+      if (nextTab) setTab(nextTab);
+    });
   } catch (error) {
     console.error(error);
     dash.innerHTML = '<p class="include-error">Data desa tidak dapat ditampilkan. Muat ulang halaman untuk mencoba lagi.</p>';

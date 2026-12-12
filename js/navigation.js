@@ -5,19 +5,29 @@ const normalize = path => (path.endsWith('/') ? path + 'index.html' : path);
 export function initNavigation() {
   const button = document.querySelector('.menu-toggle');
   const nav = document.querySelector('.site-nav');
+  const backdrop = document.querySelector('[data-nav-backdrop]');
+  const closeBtn = document.querySelector('[data-nav-close]');
   if (!button || !nav) return;
 
   const setOpen = open => {
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', open ? MENU_LABEL.open : MENU_LABEL.closed);
     nav.classList.toggle('open', open);
+    backdrop?.classList.toggle('is-open', open);
+    document.body.classList.toggle('nav-locked', open);
   };
 
   button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  closeBtn?.addEventListener('click', () => { setOpen(false); button.focus(); });
+  backdrop?.addEventListener('click', () => setOpen(false));
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
+  nav.querySelectorAll('[data-search-open]').forEach(btn => btn.addEventListener('click', () => setOpen(false)));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); button.focus(); }
   });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 900 && nav.classList.contains('open')) setOpen(false);
+  }, { passive: true });
 
   const header = document.querySelector('.site-header');
   if (header) {

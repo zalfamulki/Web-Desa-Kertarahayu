@@ -1,7 +1,8 @@
 /* Tampilan tablet dan ponsel (Android & iOS): memanfaatkan safe-area-inset, minmax(0, 1fr), dan proporsi layar vertikal. */
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .nav-links { gap: 2px; font-size: 13.5px; }
   .nav-links a { padding: 0 10px; }
+  .nav-search kbd { display: none; }
   .hero-bar { padding: 14px 16px; }
 }
 
@@ -14,17 +15,27 @@
 
 @media (max-width: 900px) {
   html { scroll-padding-top: 76px; }
-  .site-header { height: 68px; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); gap: 12px; }
+  .site-header { height: 68px; padding-left: max(18px, env(safe-area-inset-left)); padding-right: max(18px, env(safe-area-inset-right)); gap: 12px; background: var(--white); backdrop-filter: none; }
   .brand { flex: 1 1 auto; min-width: 0; gap: 10px; }
   .brand-mark { width: 34px; height: 38px; }
   .brand-copy { min-width: 0; }
   .brand-copy strong { font-size: 15.5px; }
   .brand-copy strong, .brand-copy small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .site-nav { display: none; position: absolute; top: 68px; left: 0; right: 0; width: 100%; max-height: calc(100svh - 68px); max-height: calc(100dvh - 68px); overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--white); padding: 12px max(18px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-bottom)) max(18px, env(safe-area-inset-left)); flex-direction: column; align-items: stretch; gap: 0; border-bottom: 1px solid var(--line); box-shadow: 0 18px 30px -20px rgba(15, 59, 44, .35); font-size: 15.5px; }
-  .site-nav.open { display: flex; }
+  .header-mobile-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+  .nav-search-mobile { min-width: 44px; min-height: 44px; padding: 0; justify-content: center; border-radius: 8px; }
+  .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 40; background: rgba(10, 30, 22, .45); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility .25s ease; }
+  .nav-backdrop.is-open { opacity: 1; visibility: visible; pointer-events: auto; }
+  .site-nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(86vw, 320px); height: 100svh; height: 100dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; background: var(--white); padding: max(16px, env(safe-area-inset-top)) max(18px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) 18px; display: flex; flex-direction: column; align-items: stretch; gap: 0; border-left: 1px solid var(--line); box-shadow: -16px 0 40px -20px rgba(10, 30, 22, .35); font-size: 15.5px; transform: translateX(100%); visibility: hidden; transition: transform .32s cubic-bezier(.22, 1, .36, 1), visibility .32s ease; }
+  .site-nav.open { transform: translateX(0); visibility: visible; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; margin-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .sheet-head strong { font: 600 18px/1.2 var(--display); color: var(--green-dark); }
+  .sheet-close { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--green-dark); font-size: 24px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
   .nav-links { margin: 0; flex-direction: column; align-items: stretch; gap: 4px; width: 100%; }
   .nav-links a { padding: 10px 14px; min-height: 46px; border-radius: 8px; }
-  .site-nav .nav-contact { margin-top: 14px; min-height: 46px; justify-content: center; }
+  .nav-actions { margin-top: auto; padding-top: 18px; border-top: 1px solid var(--line); flex-direction: column; align-items: stretch; gap: 10px; }
+  .nav-actions .nav-search { width: 100%; min-height: 46px; justify-content: center; }
+  .nav-actions .nav-search kbd { display: none; }
+  .site-nav .nav-contact { margin-top: 0; min-height: 46px; justify-content: center; }
   .menu-toggle { flex: none; width: 44px; height: 44px; border: 1px solid #8fa396; background: transparent; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; gap: 6px; align-items: center; color: var(--green-dark); }
   .menu-toggle span { width: 20px; height: 2px; background: currentColor; border-radius: 1px; }
 
