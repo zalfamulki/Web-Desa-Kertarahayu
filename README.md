@@ -21,7 +21,7 @@ Lalu buka http://localhost:8000. Karena `index.html` sudah berisi seluruh bagian
 - `js/dashboard.js` membangun dasbor interaktif (kartu pemilih dusun dengan penanda meluncur, ringkasan angka animasi, tab dengan garis indikator, cincin komposisi, dan piramida penduduk interaktif). `js/charts.js` berisi pembuat grafik berbasis HTML dan SVG.
 - `js/motion.js` memuat pustaka Motion (mesin animasi pegas yang sama dengan Framer Motion untuk JavaScript biasa) untuk transisi panel, penanda meluncur, penghitung angka, animasi masuk saat digulir, dan garis kemajuan baca. Bila gagal dimuat atau pengguna mengaktifkan reduced motion, seluruh konten tetap tampil utuh tanpa animasi.
 - `css/dashboard.css` menata dasbor dan grafik; `css/base.css`, `css/layout.css`, `css/components.css`, dan `css/responsive.css` menata struktur umum dan tampilan ponsel.
-- `assets/peta-desa.jpg` adalah peta dasar wilayah Desa Kertarahayu, `assets/struktur-organisasi.jpg` adalah bagan struktur organisasi (Gambar 1.1), dan `logo.jpg` adalah lambang desa.
+- `assets/peta-desa.webp`/`.jpg` adalah peta dasar wilayah Desa Kertarahayu, `assets/struktur-organisasi.webp`/`.jpg` adalah bagan struktur organisasi (Gambar 1.1), dan `assets/logo.webp`/`.png` adalah lambang desa transparan.
 
 ## Memasang peta mitigasi bencana
 
