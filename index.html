@@ -47,6 +47,7 @@
   </script>
 
   <script>try { if (sessionStorage.getItem('splash-seen')) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
+  <noscript><style>.splash, .include-loading { display: none !important; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -209,6 +210,7 @@
         <div class="card">
           <h3>Peruntukan lahan</h3>
           <div id="lahan-chart"></div>
+          <noscript><p class="card-hint">Aktifkan JavaScript untuk melihat grafik peruntukan lahan (perkebunan 245,8 ha, persawahan 122,9 ha, hunian 79,9 ha, kolam 61,5 ha, dan lainnya).</p></noscript>
         </div>
         <div class="card">
           <h3>Empat dusun</h3>
@@ -312,6 +314,9 @@
       </div>
       <div class="dash" id="dash">
         <p class="include-loading" role="status">Memuat data desa...</p>
+        <noscript>
+          <p class="include-error">Dasbor interaktif memerlukan JavaScript. Ringkasan Desa Kertarahayu: 3.663 jiwa (1.904 laki-laki, 1.759 perempuan), 1.217 kepala keluarga, 4 dusun, 8 RW, 19 RT, luas wilayah 6,28 km².</p>
+        </noscript>
       </div>
       <p class="data-foot">Pembaruan data: Semester I 2026 (Januari sampai Juni). Penduduk dihitung dari data registrasi desa.</p>
     </section>
