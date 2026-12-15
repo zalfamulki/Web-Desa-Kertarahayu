@@ -40,14 +40,14 @@
   .menu-toggle { flex: none; width: 44px; height: 44px; border: 1px solid #8fa396; background: transparent; border-radius: 8px; display: flex; flex-direction: column; justify-content: center; gap: 6px; align-items: center; color: var(--green-dark); }
   .menu-toggle span { width: 20px; height: 2px; background: currentColor; border-radius: 1px; }
 
-  .hero { padding: 34px max(18px, env(safe-area-inset-right)) 38px max(18px, env(safe-area-inset-left)); }
+  .hero { padding: 34px max(18px, env(safe-area-inset-right)) 38px max(18px, env(safe-area-inset-left)); background-size: 100% 180px, 220px 220px, auto, auto; }
   .hero-top { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .hero-kicker { font-size: 13px; margin-bottom: 8px; }
   .hero h1 { font-size: clamp(36px, 10.5vw, 56px); }
   .hero-intro { font-size: 15.5px; margin-top: 14px; }
   .hero-emblem { justify-content: center; }
   .hero-emblem img { width: min(52vw, 176px); }
-  .hero-bar { margin-top: 24px; flex-direction: column; align-items: stretch; padding: 14px; gap: 14px; border-radius: 12px; }
+  .hero-bar { margin-top: 24px; margin-bottom: 0; flex-direction: column; align-items: stretch; padding: 14px; gap: 14px; border-radius: 12px; }
   .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .hero-stat { padding: 10px 12px; border-left: 0; background: #f4f8f5; }
   .hero-stat strong { font-size: 16px; }
@@ -55,7 +55,9 @@
   .hero-foot { margin-top: 16px; gap: 6px 16px; }
   .hero-motto { font-size: 15.5px; }
 
-  .section-wrap { padding: 56px max(18px, env(safe-area-inset-right)) 56px max(18px, env(safe-area-inset-left)); }
+  .section-wrap { padding: 56px max(18px, env(safe-area-inset-right)) 72px max(18px, env(safe-area-inset-left)); }
+  .profile { padding-top: 56px; padding-bottom: 78px; }
+  .government::before, .data::before, .potential::before, .mitigation::before, .contact::before { top: -25px; height: 26px; }
   .section-head { margin-bottom: 28px; }
   .section-head h1, .section-head h2 { font-size: clamp(28px, 8vw, 40px); }
   .lead { font-size: 15.5px; margin-top: 12px; }
@@ -103,6 +105,9 @@
   .potential-primary { padding: 26px 20px; }
   .potential-primary h3 { font-size: 24px; }
   .potential-item { padding: 18px; }
+  .borders, .profile-region { padding: 18px 16px; }
+  .figure-zoom-hint { display: none; }
+  .sector-icon { width: 36px; height: 36px; border-radius: 9px; }
   .spec > div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .bar-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; }
   .bar-track { grid-column: 1 / -1; grid-row: 2; }

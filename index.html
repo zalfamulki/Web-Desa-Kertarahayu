@@ -115,6 +115,10 @@
           <p class="hero-kicker">Kecamatan Jatiwaras, Kabupaten Tasikmalaya</p>
           <h1 id="hero-title">Desa<br>Kertarahayu</h1>
           <p class="hero-intro">Desa di kawasan perbukitan Kecamatan Jatiwaras, Kabupaten Tasikmalaya, seluas 6,28 km² yang terdiri dari empat dusun dengan pertanian dan perkebunan sebagai penggerak utama kehidupan warga.</p>
+          <div class="hero-foot">
+            <p class="hero-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
+            <a class="text-link" href="#pemerintahan">Lihat pemerintahan desa</a>
+          </div>
         </div>
         <div class="hero-emblem">
           <picture>
@@ -132,11 +136,6 @@
           <a class="hero-stat" href="#profil"><span>Luas wilayah</span><strong>6,28 km²</strong></a>
         </div>
         <a class="button-primary hero-cta" href="#data">Buka data desa</a>
-      </div>
-
-      <div class="hero-foot">
-        <p class="hero-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
-        <a class="text-link" href="#pemerintahan">Lihat pemerintahan desa</a>
       </div>
     </section>
     <section class="profile section-wrap" id="profil" aria-labelledby="profile-title">
@@ -180,18 +179,24 @@
       <div class="border-and-map">
         <div class="borders">
           <h3>Batas wilayah</h3>
-          <dl class="spec">
-            <div><dt>Utara</dt><dd>Desa Banjarwaringin dan Desa Mandalawangi, Kecamatan Salopa</dd></div>
-            <div><dt>Timur</dt><dd>Desa Mandalahayu, Kecamatan Salopa, dan Desa Tanjungbarang, Kecamatan Cikatomas</dd></div>
-            <div><dt>Selatan</dt><dd>Desa Mandalamekar dan Desa Mandalahurip, Kecamatan Jatiwaras</dd></div>
-            <div><dt>Barat</dt><dd>Desa Kersagalih dan Desa Ciwarak, Kecamatan Jatiwaras</dd></div>
+          <dl class="spec border-list">
+            <div><dt><span class="compass-tag" aria-hidden="true">U</span>Utara</dt><dd>Desa Banjarwaringin dan Desa Mandalawangi, Kecamatan Salopa</dd></div>
+            <div><dt><span class="compass-tag" aria-hidden="true">T</span>Timur</dt><dd>Desa Mandalahayu, Kecamatan Salopa, dan Desa Tanjungbarang, Kecamatan Cikatomas</dd></div>
+            <div><dt><span class="compass-tag" aria-hidden="true">S</span>Selatan</dt><dd>Desa Mandalamekar dan Desa Mandalahurip, Kecamatan Jatiwaras</dd></div>
+            <div><dt><span class="compass-tag" aria-hidden="true">B</span>Barat</dt><dd>Desa Kersagalih dan Desa Ciwarak, Kecamatan Jatiwaras</dd></div>
           </dl>
         </div>
         <figure class="map-figure">
-          <picture>
-            <source srcset="assets/peta-desa.webp" type="image/webp">
-            <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
-          </picture>
+          <button type="button" class="figure-zoom-trigger" data-dialog-open="map-dialog" aria-label="Perbesar peta dasar wilayah Desa Kertarahayu">
+            <picture>
+              <source srcset="assets/peta-desa.webp" type="image/webp">
+              <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
+            </picture>
+            <span class="figure-zoom-hint" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              Klik untuk memperbesar
+            </span>
+          </button>
           <figcaption>
             <span>Peta dasar wilayah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
             <button type="button" class="button-secondary" id="map-open" data-dialog-open="map-dialog">Perbesar peta</button>
@@ -272,10 +277,16 @@
       <div class="structure">
         <h3>Struktur organisasi</h3>
         <figure class="org-figure">
-          <picture>
-            <source srcset="assets/struktur-organisasi.webp" type="image/webp">
-            <img src="assets/struktur-organisasi.jpg" width="1628" height="877" alt="Bagan Struktur Organisasi Pemerintah Desa Kertarahayu: Kepala Desa H. Holis Marwan, Sekretaris Desa Usep Endang Rahayu, tiga Kasi, tiga Kaur, Staf Umum Desa, dan empat Kepala Wilayah" loading="lazy">
-          </picture>
+          <button type="button" class="figure-zoom-trigger" data-dialog-open="org-dialog" aria-label="Perbesar bagan Struktur Organisasi Pemerintah Desa Kertarahayu">
+            <picture>
+              <source srcset="assets/struktur-organisasi.webp" type="image/webp">
+              <img src="assets/struktur-organisasi.jpg" width="1628" height="877" alt="Bagan Struktur Organisasi Pemerintah Desa Kertarahayu: Kepala Desa H. Holis Marwan, Sekretaris Desa Usep Endang Rahayu, tiga Kasi, tiga Kaur, Staf Umum Desa, dan empat Kepala Wilayah" loading="lazy">
+            </picture>
+            <span class="figure-zoom-hint" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+              Klik untuk memperbesar
+            </span>
+          </button>
           <figcaption>
             <span>Struktur Organisasi Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
             <button type="button" class="button-secondary" data-dialog-open="org-dialog">Perbesar bagan</button>
@@ -328,21 +339,41 @@
       </div>
       <div class="potential-layout">
         <article class="potential-primary">
-          <h3>Pertanian dan peternakan</h3>
+          <div class="sector-head">
+            <span class="sector-icon sector-icon-gold" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V10"/><path d="M12 10C12 5.5 8 3 3 3c0 5 2.5 8 9 7Z"/><path d="M12 13c0-4 3.5-7 9-7 0 4.5-2.5 7.5-9 7Z"/></svg>
+            </span>
+            <h3>Pertanian dan peternakan</h3>
+          </div>
           <p>Lahan perkebunan seluas 245,8 ha dan persawahan 122,9 ha menjadi dasar ekonomi warga. Di bidang peternakan tercatat 886 domba, 151 sapi, 45 kambing, 4 kerbau, serta 2.525 ayam dan 18 bebek.</p>
           <p>Program mandiri perdesaan diarahkan untuk mengoptimalkan hasil produksi pertanian dan peternakan.</p>
         </article>
         <div class="potential-secondary">
           <article class="potential-item">
-            <h3>Industri rumahan</h3>
+            <div class="sector-head">
+              <span class="sector-icon sector-icon-accent" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+              </span>
+              <h3>Industri rumahan</h3>
+            </div>
             <p>Warga memproduksi pakaian mukena, makanan opak, sale pisang, anyaman bambu, dan olahan buah. Keterampilan tangan berupa makanan kecil juga dikerjakan di rumah-rumah warga.</p>
           </article>
           <article class="potential-item">
-            <h3>Embung desa</h3>
+            <div class="sector-head">
+              <span class="sector-icon sector-icon-blue" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 0 2 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0 2 0 2 0"/><path d="M4 8.5 9.5 4l4 3.5L17 5l3 3.5"/></svg>
+              </span>
+              <h3>Embung desa</h3>
+            </div>
             <p>Embung dibangun sebagai tempat berwisata bagi warga dan pengunjung dari luar desa. Wisata alam dan budaya Kertarahayu belum dikembangkan secara penuh, sehingga embung menjadi satu-satunya lokasi wisata yang sudah tersedia.</p>
           </article>
           <article class="potential-item">
-            <h3>BUMDes</h3>
+            <div class="sector-head">
+              <span class="sector-icon sector-icon-green" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h16l-1.5-5h-13L4 9Z"/><path d="M5 9v11h14V9"/><path d="M9 20v-5h6v5"/></svg>
+              </span>
+              <h3>BUMDes</h3>
+            </div>
             <p>Pengembangan Badan Usaha Milik Desa menjadi misi desa untuk mewujudkan sistem usaha yang mandiri.</p>
           </article>
         </div>
@@ -384,28 +415,28 @@
           <p class="card-hint">Hubungi instansi resmi berikut jika terjadi kondisi darurat bencana, kebakaran, atau medis di wilayah Desa Kertarahayu.</p>
           <dl class="emergency-list">
             <div>
-              <dt>BPBD Kabupaten Tasikmalaya (Kantor)</dt>
+              <dt><span class="em-icon em-icon-green" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 5 3.5 8 8 9 4.5-1 8-4 8-9V7l-8-4Z"/></svg></span>BPBD Kabupaten Tasikmalaya (Kantor)</dt>
               <dd class="emergency-value">
                 <a class="emergency-link" href="tel:+62265334111">(0265) 334111</a>
                 <button type="button" class="copy-btn" data-copy="0265334111" data-copy-label="Nomor Kantor BPBD Tasikmalaya" aria-label="Salin nomor Kantor BPBD Kabupaten Tasikmalaya">Salin</button>
               </dd>
             </div>
             <div>
-              <dt>Pusdalops BPBD Tasikmalaya (Telepon / WhatsApp)</dt>
+              <dt><span class="em-icon em-icon-green" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.7A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2Z"/></svg></span>Pusdalops BPBD Tasikmalaya (Telepon / WhatsApp)</dt>
               <dd class="emergency-value">
                 <a class="emergency-link" href="tel:+6282120594513">0821-2059-4513</a>
                 <button type="button" class="copy-btn" data-copy="082120594513" data-copy-label="Nomor Pusdalops BPBD" aria-label="Salin nomor Pusdalops BPBD Tasikmalaya">Salin</button>
               </dd>
             </div>
             <div>
-              <dt>Damkar Kabupaten Tasikmalaya</dt>
+              <dt><span class="em-icon em-icon-red" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c2 4 6 6.5 6 11a6 6 0 1 1-12 0c0-2.2 1-4.3 2.5-5.8.2 1.8 1.2 2.8 2 3.3-.2-3 .5-6 1.5-8.5Z"/></svg></span>Damkar Kabupaten Tasikmalaya</dt>
               <dd class="emergency-value">
                 <a class="emergency-link" href="tel:+628112035113">0811-2035-113</a>
                 <button type="button" class="copy-btn" data-copy="08112035113" data-copy-label="Nomor Damkar Tasikmalaya" aria-label="Salin nomor Damkar Kabupaten Tasikmalaya">Salin</button>
               </dd>
             </div>
             <div>
-              <dt>Layanan darurat nasional</dt>
+              <dt><span class="em-icon em-icon-blue" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg></span>Layanan darurat nasional</dt>
               <dd class="emergency-short">
                 <a class="emergency-link" href="tel:110">Polri 110</a>
                 <a class="emergency-link" href="tel:119">Medis 119</a>
@@ -413,7 +444,7 @@
               </dd>
             </div>
             <div>
-              <dt>Fasilitas kesehatan kecamatan</dt>
+              <dt><span class="em-icon em-icon-green" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"/><path d="M5 12h14"/></svg></span>Fasilitas kesehatan kecamatan</dt>
               <dd>UPTD Puskesmas Jatiwaras, Jl. Raya Papayan–Cikatomas, Desa Jatiwaras (46185)</dd>
             </div>
           </dl>

@@ -39,18 +39,24 @@
   <div class="border-and-map">
     <div class="borders">
       <h3>Batas wilayah</h3>
-      <dl class="spec">
-        <div><dt>Utara</dt><dd>Desa Banjarwaringin dan Desa Mandalawangi, Kecamatan Salopa</dd></div>
-        <div><dt>Timur</dt><dd>Desa Mandalahayu, Kecamatan Salopa, dan Desa Tanjungbarang, Kecamatan Cikatomas</dd></div>
-        <div><dt>Selatan</dt><dd>Desa Mandalamekar dan Desa Mandalahurip, Kecamatan Jatiwaras</dd></div>
-        <div><dt>Barat</dt><dd>Desa Kersagalih dan Desa Ciwarak, Kecamatan Jatiwaras</dd></div>
+      <dl class="spec border-list">
+        <div><dt><span class="compass-tag" aria-hidden="true">U</span>Utara</dt><dd>Desa Banjarwaringin dan Desa Mandalawangi, Kecamatan Salopa</dd></div>
+        <div><dt><span class="compass-tag" aria-hidden="true">T</span>Timur</dt><dd>Desa Mandalahayu, Kecamatan Salopa, dan Desa Tanjungbarang, Kecamatan Cikatomas</dd></div>
+        <div><dt><span class="compass-tag" aria-hidden="true">S</span>Selatan</dt><dd>Desa Mandalamekar dan Desa Mandalahurip, Kecamatan Jatiwaras</dd></div>
+        <div><dt><span class="compass-tag" aria-hidden="true">B</span>Barat</dt><dd>Desa Kersagalih dan Desa Ciwarak, Kecamatan Jatiwaras</dd></div>
       </dl>
     </div>
     <figure class="map-figure">
-      <picture>
-        <source srcset="assets/peta-desa.webp" type="image/webp">
-        <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
-      </picture>
+      <button type="button" class="figure-zoom-trigger" data-dialog-open="map-dialog" aria-label="Perbesar peta dasar wilayah Desa Kertarahayu">
+        <picture>
+          <source srcset="assets/peta-desa.webp" type="image/webp">
+          <img src="assets/peta-desa.jpg" width="750" height="561" alt="Peta dasar wilayah Desa Kertarahayu dengan jaringan jalan, kebun, sawah, dan permukiman" loading="lazy">
+        </picture>
+        <span class="figure-zoom-hint" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+          Klik untuk memperbesar
+        </span>
+      </button>
       <figcaption>
         <span>Peta dasar wilayah Desa Kertarahayu, Kecamatan Jatiwaras.</span>
         <button type="button" class="button-secondary" id="map-open" data-dialog-open="map-dialog">Perbesar peta</button>
