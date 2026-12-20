@@ -1,32 +1,93 @@
 import { motion } from './motion.js';
 
 const ZOOM_MIN = 100;
-const ZOOM_MAX = 300;
-const ZOOM_STEP = 25;
+const ZOOM_MAX = 500;
+const ZOOM_STEP = 50;
 
-/** Mengikat kontrol zoom (perbesar, perkecil, reset, dan klik ganda) pada satu gambar di dalam wadah gulir. */
+/** Mengikat kontrol zoom (perbesar, perkecil, reset, klik ganda, geser/pan, dan Ctrl+scroll) pada satu gambar di dalam wadah gulir. */
 function bindZoom({ img, stage, outBtn, inBtn, resetBtn, levelEl }) {
   let zoom = ZOOM_MIN;
-  const apply = next => {
-    zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, next));
+  let dragging = false;
+  let moved = false;
+  let startX = 0;
+  let startY = 0;
+  let startLeft = 0;
+  let startTop = 0;
+
+  const apply = (next, { keepCenter = true } = {}) => {
+    const prevZoom = zoom;
+    const clamped = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, next));
+    const ratio = stage && keepCenter && prevZoom !== clamped ? clamped / prevZoom : null;
+    const centerX = ratio ? stage.scrollLeft + stage.clientWidth / 2 : 0;
+    const centerY = ratio ? stage.scrollTop + stage.clientHeight / 2 : 0;
+
+    zoom = clamped;
     img.style.width = zoom + '%';
     img.style.maxWidth = 'none';
     if (levelEl) levelEl.textContent = zoom + '%';
     if (outBtn) outBtn.disabled = zoom <= ZOOM_MIN;
     if (inBtn) inBtn.disabled = zoom >= ZOOM_MAX;
     if (resetBtn) resetBtn.disabled = zoom === ZOOM_MIN;
-    if (stage) stage.classList.toggle('is-zoomed', zoom > ZOOM_MIN);
+    if (stage) {
+      stage.classList.toggle('is-zoomed', zoom > ZOOM_MIN);
+      if (ratio) {
+        stage.scrollLeft = Math.max(0, centerX * ratio - stage.clientWidth / 2);
+        stage.scrollTop = Math.max(0, centerY * ratio - stage.clientHeight / 2);
+      }
+    }
   };
 
   outBtn?.addEventListener('click', () => apply(zoom - ZOOM_STEP));
   inBtn?.addEventListener('click', () => apply(zoom + ZOOM_STEP));
   resetBtn?.addEventListener('click', () => {
-    apply(ZOOM_MIN);
+    apply(ZOOM_MIN, { keepCenter: false });
     if (stage) { stage.scrollLeft = 0; stage.scrollTop = 0; }
   });
-  img.addEventListener('dblclick', () => apply(zoom === ZOOM_MIN ? 175 : ZOOM_MIN));
-  apply(ZOOM_MIN);
-  return { reset: () => { apply(ZOOM_MIN); if (stage) { stage.scrollLeft = 0; stage.scrollTop = 0; } } };
+  img.addEventListener('dblclick', () => {
+    if (moved) return;
+    apply(zoom === ZOOM_MIN ? 200 : ZOOM_MIN);
+  });
+  img.addEventListener('dragstart', event => event.preventDefault());
+
+  if (stage) {
+    stage.addEventListener('wheel', event => {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      apply(zoom + (event.deltaY < 0 ? ZOOM_STEP : -ZOOM_STEP));
+    }, { passive: false });
+
+    stage.addEventListener('pointerdown', event => {
+      if (zoom <= ZOOM_MIN || event.button !== 0) return;
+      dragging = true;
+      moved = false;
+      startX = event.clientX;
+      startY = event.clientY;
+      startLeft = stage.scrollLeft;
+      startTop = stage.scrollTop;
+      stage.classList.add('is-dragging');
+      stage.setPointerCapture?.(event.pointerId);
+    });
+
+    stage.addEventListener('pointermove', event => {
+      if (!dragging) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      if (Math.abs(dx) > 3 || Math.abs(dy) > 3) moved = true;
+      stage.scrollLeft = startLeft - dx;
+      stage.scrollTop = startTop - dy;
+    });
+
+    const stopDrag = () => {
+      if (!dragging) return;
+      dragging = false;
+      stage.classList.remove('is-dragging');
+    };
+    stage.addEventListener('pointerup', stopDrag);
+    stage.addEventListener('pointercancel', stopDrag);
+  }
+
+  apply(ZOOM_MIN, { keepCenter: false });
+  return { reset: () => { apply(ZOOM_MIN, { keepCenter: false }); if (stage) { stage.scrollLeft = 0; stage.scrollTop = 0; } } };
 }
 
 /** Membungkus gambar dialog dengan bilah kontrol zoom agar semua peta dan bagan bisa diperbesar dengan jelas. */

@@ -1,30 +1,22 @@
 <section class="mitigation section-wrap" id="mitigasi" aria-labelledby="mitigation-title">
   <div class="section-head">
     <h2 id="mitigation-title">Peta Mitigasi Bencana</h2>
-    <p class="lead">Area ini disiapkan untuk menampilkan peta mitigasi bencana alam Desa Kertarahayu beserta kontak darurat dan koordinator wilayah di tiap dusun.</p>
+    <p class="lead">Peta kerawanan longsor Desa Kertarahayu (skala 1:5.000, Edisi I Tahun 2026) beserta kontak darurat dan koordinator wilayah di tiap dusun.</p>
   </div>
 
-  <!--
-    WADAH PETA: ganti elemen .map-empty di dalam #map-slot dengan tag <img> peta mitigasi Anda
-    (misal: <img src="assets/peta-mitigasi.jpg" width="1600" height="900" alt="Peta mitigasi bencana Desa Kertarahayu">).
-    Kontrol zoom (+ / - / Reset / Layar penuh) akan aktif secara otomatis begitu gambar dipasang.
-  -->
   <div class="map-viewer" data-zoom-viewer>
     <div class="map-toolbar">
-      <span class="map-toolbar-title">Peta mitigasi bencana alam</span>
+      <span class="map-toolbar-title">Peta Rawan Longsor Desa Kertarahayu (Skala 1:5.000)</span>
       <div class="zoom-controls" role="group" aria-label="Kontrol perbesaran peta mitigasi">
         <button type="button" class="zoom-btn" data-zoom-out aria-label="Perkecil peta" disabled>−</button>
         <span class="zoom-level" data-zoom-level aria-live="polite">100%</span>
-        <button type="button" class="zoom-btn" data-zoom-in aria-label="Perbesar peta" disabled>+</button>
+        <button type="button" class="zoom-btn" data-zoom-in aria-label="Perbesar peta">+</button>
         <button type="button" class="zoom-btn zoom-reset" data-zoom-reset disabled>Reset</button>
-        <button type="button" class="button-secondary zoom-full" data-dialog-open="mitigation-dialog" disabled>Layar penuh</button>
+        <button type="button" class="button-secondary zoom-full" data-dialog-open="mitigation-dialog">Layar penuh</button>
       </div>
     </div>
-    <div class="map-slot" id="map-slot" data-zoom-stage role="region" aria-label="Wadah peta mitigasi bencana alam Desa Kertarahayu">
-      <div class="map-empty">
-        <h3>Peta belum tersedia</h3>
-        <p>Peta mitigasi bencana alam akan ditampilkan di area ini. Setelah gambar dipasang, tombol perbesaran akan aktif otomatis.</p>
-      </div>
+    <div class="map-slot has-map" id="map-slot" data-zoom-stage role="region" aria-label="Peta Rawan Longsor Desa Kertarahayu">
+      <img src="assets/peta-mitigasi-longsor.webp" width="5618" height="3974" alt="Peta Rawan Longsor Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya skala 1:5.000 (Edisi I Tahun 2026) dengan klasifikasi tingkat kerawanan rendah, sedang, dan tinggi di Dusun Anggalasan, Jayamukti, Cicariu, dan Cicongkok" loading="lazy" decoding="async">
     </div>
   </div>
 
@@ -78,12 +70,12 @@
         <div><dt>Dusun Cicariu</dt><dd>Misbahudin (2 RW, 4 RT)</dd></div>
         <div><dt>Dusun Cicongkok</dt><dd>Jaelani (2 RW, 7 RT)</dd></div>
       </dl>
-      <p class="mitigation-note">Wilayah Desa Kertarahayu berada pada ketinggian 500 sampai 700 meter di atas permukaan laut dengan 40% bukit, 20% pegunungan, dan 40% dataran. Keterangan simbol zona rawan serta titik kumpul akan menyesuaikan peta mitigasi yang dipasang.</p>
+      <p class="mitigation-note">Wilayah Desa Kertarahayu berada pada ketinggian 500 sampai 700 meter di atas permukaan laut dengan 40% bukit, 20% pegunungan, dan 40% dataran. Tingkat kerawanan longsor pada peta dibagi tiga kelas: rendah (hijau), sedang (kuning), dan tinggi (merah), disusun oleh Tim KKN 68 Universitas Siliwangi (2026).</p>
     </section>
   </div>
 
-  <dialog class="map-dialog" id="mitigation-dialog" aria-label="Peta mitigasi bencana alam Desa Kertarahayu">
+  <dialog class="map-dialog" id="mitigation-dialog" aria-label="Peta Rawan Longsor Desa Kertarahayu">
     <button type="button" class="dialog-close" data-close>Tutup peta</button>
-    <img src="" alt="Peta mitigasi bencana alam Desa Kertarahayu ukuran penuh">
+    <img src="assets/peta-mitigasi-longsor.webp" width="5618" height="3974" alt="Peta Rawan Longsor Desa Kertarahayu ukuran penuh" loading="lazy" decoding="async">
   </dialog>
 </section>

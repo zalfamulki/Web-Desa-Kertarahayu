@@ -8,7 +8,7 @@ const BASE_ITEMS = [
   { group: 'Halaman', title: 'Struktur organisasi', hint: 'Kepala Desa H. Holis Marwan dan perangkat desa', target: '#pemerintahan', keywords: 'struktur organisasi perangkat kepala desa sekretaris kasi kaur holis marwan usep' },
   { group: 'Halaman', title: 'Riwayat kepala desa', hint: 'Daftar kepemimpinan sejak 2002 sampai sekarang', target: '#pemerintahan', keywords: 'riwayat kepala desa surachmat farid wildan jajang iskandar holis' },
   { group: 'Halaman', title: 'Potensi desa', hint: 'Pertanian, peternakan, industri rumahan, embung, BUMDes', target: '#potensi', keywords: 'potensi pertanian peternakan mukena opak sale pisang bambu embung wisata bumdes' },
-  { group: 'Halaman', title: 'Peta mitigasi bencana', hint: 'Wadah peta mitigasi dengan kontrol zoom', target: '#mitigasi', keywords: 'mitigasi bencana peta rawan zoom' },
+  { group: 'Halaman', title: 'Peta mitigasi bencana', hint: 'Peta Rawan Longsor skala 1:5.000 dengan kontrol zoom', target: '#mitigasi', keywords: 'mitigasi bencana peta rawan longsor zoom' },
   { group: 'Halaman', title: 'Kantor Desa Kertarahayu', hint: 'Dusun Cicariu, Kecamatan Jatiwaras, Tasikmalaya', target: '#kontak', keywords: 'kantor desa alamat kontak lokasi cicariu jarak' },
 
   { group: 'Dasbor Data', title: 'Data kependudukan & piramida umur', hint: '3.663 jiwa, komposisi L/P, rasio ketergantungan', target: '#data', tab: 'penduduk', dusun: 'all', keywords: 'penduduk jiwa laki perempuan umur piramida ktp migrasi' },
