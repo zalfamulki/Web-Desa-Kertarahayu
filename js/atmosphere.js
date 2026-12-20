@@ -1,10 +1,10 @@
 /* Partikel organik statis (tidak bergerak) di tepi luar layar agar memberi aksen halus tanpa pernah menghalangi teks. */
 
 const COLORS = [
-  'rgba(25, 98, 70, 0.18)',   /* hijau daun */
-  'rgba(184, 86, 26, 0.15)',  /* terakota hangat */
-  'rgba(22, 130, 196, 0.14)', /* biru air/kubah */
-  'rgba(214, 168, 42, 0.20)'  /* kuning padi */
+  'rgba(0, 101, 44, 0.16)',   /* hijau primer */
+  'rgba(216, 35, 36, 0.12)',  /* merah aksen */
+  'rgba(0, 99, 152, 0.14)',   /* biru sekunder */
+  'rgba(224, 178, 60, 0.22)'  /* kuning padi */
 ];
 
 /* Posisi deterministik di margin kiri dan kanan layar (< 6% atau > 94%) supaya area konten selalu bersih. */

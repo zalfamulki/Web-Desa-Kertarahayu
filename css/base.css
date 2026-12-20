@@ -1,36 +1,113 @@
-/* Warna mengikuti lambang desa dan ritme terang-gelap yang tegas: hijau tua sebagai jangkar utama, terakota hangat (atap dan padi) sebagai aksen aksi, biru (kubah) dan merah untuk data. */
+/* Sistem desain Desa Kertarahayu: palet botani terang berbasis lambang desa (hijau primer, biru sekunder, merah aksen aksi, kuning padi) dengan tipografi Mulish, Instrument Sans, dan Spline Sans Mono. */
 :root {
-  --green: #196246;
-  --green-dark: #0f3b2c;
-  --footer-bg: #0a291e;
-  --accent: #b8561a;
-  --accent-dark: #9c4412;
-  --accent-soft: #fdf2e9;
-  --blue: #1682c4;
-  --blue-text: #0b6396;
-  --red: #c83d32;
-  --red-text: #a82f26;
-  --yellow: #e8be32;
-  --paper: #f7f6f1;
-  --sunk: #ebf1ed;
-  --white: #fff;
-  --ink: #1b2822;
-  --muted: #4b5b52;
-  --line: #d6ddd6;
-  --radius: 6px;
-  --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E");
-  --hills-hero: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 360' preserveAspectRatio='none'%3E%3Cpath fill='%23196246' fill-opacity='0.045' d='M0 240 C260 150 510 295 810 205 C1070 125 1270 175 1440 130 L1440 360 L0 360 Z'/%3E%3Cpath fill='%23196246' fill-opacity='0.055' d='M0 290 C310 215 620 330 960 250 C1180 198 1330 232 1440 208 L1440 360 L0 360 Z'/%3E%3Cpath fill='none' stroke='%23196246' stroke-opacity='0.085' stroke-width='1.4' d='M0 205 C280 120 530 265 830 175 C1090 95 1280 145 1440 105'/%3E%3C/svg%3E");
-  --hills-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%23e8be32' fill-opacity='0.045' d='M0 210 C290 125 600 260 930 170 C1170 105 1330 148 1440 120 L1440 320 L0 320 Z'/%3E%3Cpath fill='none' stroke='%23e8be32' stroke-opacity='0.11' stroke-width='1.3' d='M0 175 C310 90 610 225 940 135 C1180 72 1335 112 1440 88'/%3E%3C/svg%3E");
-  --contour-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540' viewBox='0 0 960 540'%3E%3Cg fill='none' stroke='%23196246' stroke-opacity='0.048' stroke-width='1.3'%3E%3Cpath d='M-60 120 C140 40, 380 210, 620 115 S 880 35, 1020 105'/%3E%3Cpath d='M-60 270 C180 190, 410 355, 655 255 S 895 180, 1020 250'/%3E%3Cpath d='M-60 425 C210 345, 440 490, 690 405 S 910 340, 1020 400'/%3E%3C/g%3E%3C/svg%3E");
-  --contour-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='960' height='540' viewBox='0 0 960 540'%3E%3Cg fill='none' stroke='%23e8be32' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M-60 120 C140 40, 380 210, 620 115 S 880 35, 1020 105'/%3E%3Cpath d='M-60 270 C180 190, 410 355, 655 255 S 895 180, 1020 250'/%3E%3Cpath d='M-60 425 C210 345, 440 490, 690 405 S 910 340, 1020 400'/%3E%3C/g%3E%3C/svg%3E");
-  --display: 'Fraunces', Georgia, serif;
-  --body: 'DM Sans', Arial, sans-serif;
+  /* Palet warna utama */
+  --primary: #00652C;
+  --on-primary: #FFFFFF;
+  --primary-container: #15803D;
+  --on-primary-container: #D3FFD5;
+  --primary-95: #C5FFCA;
+  --primary-90: #95F8A7;
+  --inverse-primary: #79DB8D;
+
+  --secondary: #006398;
+  --on-secondary: #FFFFFF;
+  --secondary-container: #5BB8FE;
+  --on-secondary-container: #00476E;
+  --secondary-95: #E7F2FF;
+  --secondary-90: #CCE5FF;
+
+  --tertiary: #B20010;
+  --on-tertiary: #FFFFFF;
+  --tertiary-container: #D82324;
+  --on-tertiary-container: #FFF1EF;
+  --tertiary-95: #FFEDEA;
+  --tertiary-90: #FFDAD6;
+
+  --padi-gold-95: #FFEFD3;
+  --padi-gold-container: #FFDF9A;
+  --on-padi-gold-container: #251A00;
+
+  --error: #BA1A1A;
+  --error-container: #FFDAD6;
+  --on-error-container: #93000A;
+
+  /* Permukaan & netral botani terang */
+  --surface: #F6FBF2;
+  --surface-bright: #FFFFFF;
+  --surface-lowest: #FFFFFF;
+  --surface-low: #F0F5EC;
+  --surface-container: #EAEFE6;
+  --surface-high: #E4EAE1;
+  --surface-highest: #DFE4DB;
+  --surface-variant: #DAE6D7;
+  --surface-dim: #D6DCD3;
+
+  --on-surface: #181D17;
+  --on-surface-variant: #3F493F;
+  --outline: #6F7A6E;
+  --outline-variant: #BECABC;
+  --border-subtle: rgba(190, 202, 188, .55);
+  --border-soft: rgba(190, 202, 188, .42);
+
+  --inverse-surface: #2C322C;
+  --inverse-on-surface: #EDF2E9;
+
+  /* Alias semantik untuk keterbacaan komponen */
+  --green: var(--primary);
+  --green-dark: var(--primary);
+  --footer-bg: var(--surface-lowest);
+  --accent: var(--tertiary-container);
+  --accent-dark: var(--tertiary);
+  --accent-soft: var(--tertiary-95);
+  --blue: var(--secondary);
+  --blue-text: var(--secondary);
+  --red: var(--tertiary-container);
+  --red-text: var(--tertiary);
+  --yellow: var(--padi-gold-container);
+  --paper: var(--surface);
+  --sunk: var(--surface-low);
+  --white: var(--surface-lowest);
+  --ink: var(--on-surface);
+  --muted: var(--on-surface-variant);
+  --line: var(--border-subtle);
+
+  /* Skala radius */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Bayangan terkendali */
+  --shadow-sm: 0 1px 2px rgba(24, 29, 23, .05), 0 4px 12px -4px rgba(0, 101, 44, .06);
+  --shadow-md: 0 4px 10px -2px rgba(24, 29, 23, .06), 0 14px 28px -14px rgba(0, 101, 44, .14);
+  --shadow-lg: 0 10px 24px -6px rgba(24, 29, 23, .09), 0 24px 48px -20px rgba(0, 101, 44, .18);
+
+  /* Kontur perbukitan botani halus */
+  --hills-hero: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='none'%3E%3Cpath fill='%2300652C' fill-opacity='0.055' d='M0 215 C260 120 510 250 820 165 C1090 92 1280 142 1440 104 L1440 320 L0 320 Z'/%3E%3Cpath fill='%23006398' fill-opacity='0.045' d='M0 260 C320 185 640 295 980 220 C1200 172 1340 202 1440 180 L1440 320 L0 320 Z'/%3E%3Cpath fill='none' stroke='%2300652C' stroke-opacity='0.10' stroke-width='1.5' d='M0 190 C280 105 530 230 840 145 C1100 72 1285 120 1440 84'/%3E%3C/svg%3E");
+  --hills-banner: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'%3E%3Cpath fill='%2300652C' fill-opacity='0.08' d='M0 170 C300 95 620 210 960 135 C1200 80 1345 115 1440 96 L1440 260 L0 260 Z'/%3E%3Cpath fill='%23006398' fill-opacity='0.07' d='M0 210 C340 145 700 235 1060 175 C1245 145 1365 162 1440 150 L1440 260 L0 260 Z'/%3E%3C/svg%3E");
+  --hills-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 260' preserveAspectRatio='none'%3E%3Cpath fill='%2379DB8D' fill-opacity='0.08' d='M0 175 C300 95 620 225 960 140 C1200 78 1345 118 1440 92 L1440 260 L0 260 Z'/%3E%3Cpath fill='none' stroke='%23FFDF9A' stroke-opacity='0.14' stroke-width='1.3' d='M0 148 C320 72 620 195 960 112 C1200 54 1345 92 1440 70'/%3E%3C/svg%3E");
+
+  /* Tipografi */
+  --display: 'Mulish', system-ui, -apple-system, sans-serif;
+  --body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --mono: 'Spline Sans Mono', ui-monospace, monospace;
+
+  /* Transisi standar */
+  --dur-state: 150ms;
+  --dur-enter: 250ms;
+  --ease-state: ease-out;
+  --ease-enter: cubic-bezier(0.2, 0, 0, 1);
 }
+
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
-body { margin: 0; min-width: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.65 var(--body); overflow-x: clip; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
-/* Anak grid dan flex tidak boleh melebihi kolomnya (penyebab halaman melebar di ponsel). */
-.profile-grid > *, .border-and-map > *, .land-and-dusun > *, .potential-primary > *, .potential-grid > *, .contact > *, .government > *, .panel-grid > *, .hero-top > *, .dash > * { min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 92px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
+body { margin: 0; min-width: 0; background: var(--surface); color: var(--on-surface); font: 400 15.5px/1.65 var(--body); overflow-x: clip; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; }
+
+/* Anak grid dan flex tidak boleh melebihi kolomnya */
+.profile-grid > *, .border-and-map > *, .land-and-dusun > *, .potential-primary > *, .potential-grid > *, .contact-banner > *, .government > *, .panel-grid > *, .hero-top > *, .hero-showcase > *, .dash > *, .footer-grid > * { min-width: 0; }
+
 table { max-width: 100%; }
 img { max-width: 100%; height: auto; }
 h1, h2, h3, h4, p, dl, dd, ul, ol, figure, blockquote { margin: 0; }
@@ -39,14 +116,18 @@ a { color: inherit; text-decoration: none; }
 a[href], button, summary, select, label[for], [role="tab"], input[type="radio"] { cursor: pointer; }
 button:disabled { cursor: not-allowed; }
 button { font: inherit; color: inherit; }
-a:hover { color: var(--blue-text); }
-:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; box-shadow: 0 0 0 5px var(--green-dark); }
-.skip-link { position: absolute; left: 12px; top: -64px; background: var(--white); padding: 12px 16px; z-index: 30; color: var(--ink); border-radius: var(--radius); }
-.skip-link:focus { top: 12px; }
+a:hover { color: var(--primary); }
+
+:focus-visible { outline: 2.5px solid var(--tertiary); outline-offset: 2px; border-radius: 4px; }
+
+.skip-link { position: absolute; left: 16px; top: -64px; background: var(--primary); padding: 12px 18px; z-index: 60; color: var(--on-primary); font-weight: 600; border-radius: var(--radius-full); box-shadow: var(--shadow-md); }
+.skip-link:focus { top: 16px; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 body.nav-locked { overflow: hidden; }
-.include-loading, .include-error { margin: 0; padding: 16px 7.1%; font-size: 14px; color: var(--muted); }
-.include-error { background: #fff1ed; color: #822c22; }
+
+.include-loading, .include-error { margin: 0; padding: 16px 24px; font-size: 14px; color: var(--on-surface-variant); border-radius: var(--radius); }
+.include-error { background: var(--error-container); color: var(--on-error-container); border: 1px solid rgba(186, 26, 26, .25); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }

@@ -1,6 +1,7 @@
 # Dokumen rancangan internal & berkas mentah besar (jangan di-push ke repository)
 *.pdf
 RANCANGAN_*.md
+landing_page_desa_kertarahayu.html
 
 # Berkas sistem & lingkungan lokal
 .DS_Store

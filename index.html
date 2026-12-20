@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f3b2c">
+  <meta name="theme-color" content="#00652C">
   <meta name="google-site-verification" content="O1KNfQYNeuERsKGKUkdJ7P0AgC81PuXJ4vM08YZVSBA">
   <meta name="robots" content="index, follow">
   <meta name="description" content="Sistem informasi resmi Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya: profil wilayah, pemerintahan, data kependudukan, potensi desa, peta mitigasi bencana, dan kontak kantor desa.">
@@ -51,7 +51,7 @@
   <noscript><style>.splash, .include-loading { display: none !important; }</style></noscript>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Mulish:ital,wght@0,700;0,800;1,700;1,800&family=Spline+Sans+Mono:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components.css">
@@ -75,71 +75,182 @@
   </div>
   <a class="skip-link" href="#konten">Lewati ke konten</a>
   <header class="site-header">
-    <a class="brand" href="#beranda" aria-label="Beranda Desa Kertarahayu">
-      <span class="brand-mark"><picture><source srcset="assets/logo.webp" type="image/webp"><img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu"></picture></span>
-      <span class="brand-copy"><strong>Desa <em>Kertarahayu</em></strong><small>Jatiwaras, Tasikmalaya</small></span>
-    </a>
-    <div class="header-mobile-actions">
-      <button type="button" class="nav-search nav-search-mobile" data-search-open aria-label="Buka pencarian cepat">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-      </button>
-      <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
-    </div>
-    <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
-    <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
-      <div class="sheet-head">
-        <strong>Menu Desa</strong>
-        <button type="button" class="sheet-close" data-nav-close aria-label="Tutup menu">×</button>
-      </div>
-      <div class="nav-links">
-        <a href="#profil">Profil</a>
-        <a href="#pemerintahan">Pemerintahan</a>
-        <a href="#data">Data desa</a>
-        <a href="#potensi">Potensi</a>
-        <a href="#mitigasi">Peta mitigasi</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="nav-search" data-search-open aria-label="Buka pencarian">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
-          <span>Cari</span>
+    <div class="header-inner">
+      <a class="brand" href="#beranda" aria-label="Beranda Desa Kertarahayu">
+        <span class="brand-mark"><picture><source srcset="assets/logo.webp" type="image/webp"><img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu"></picture></span>
+        <span class="brand-copy"><strong>Desa <em>Kertarahayu</em></strong><small>Kec. Jatiwaras, Tasikmalaya</small></span>
+      </a>
+      <div class="header-mobile-actions">
+        <button type="button" class="nav-search nav-search-mobile" data-search-open aria-label="Buka pencarian cepat">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
         </button>
-        <a class="nav-contact" href="#kontak">Kantor desa</a>
+        <button type="button" class="menu-toggle" aria-label="Buka menu" aria-expanded="false" aria-controls="site-nav"><span></span><span></span></button>
       </div>
-    </nav>
+      <div class="nav-backdrop" data-nav-backdrop aria-hidden="true"></div>
+      <nav class="site-nav" id="site-nav" aria-label="Navigasi utama">
+        <div class="sheet-head">
+          <strong>Menu Desa</strong>
+          <button type="button" class="sheet-close" data-nav-close aria-label="Tutup menu">×</button>
+        </div>
+        <div class="nav-links">
+          <a href="#profil">Profil</a>
+          <a href="#pemerintahan">Pemerintahan</a>
+          <a href="#data">Data Desa</a>
+          <a href="#potensi">Potensi</a>
+          <a href="#mitigasi">Peta Mitigasi</a>
+        </div>
+        <div class="nav-actions">
+          <button type="button" class="nav-search" data-search-open aria-label="Buka pencarian">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+            <span>Cari</span>
+          </button>
+          <a class="nav-contact" href="#kontak">Kantor Desa</a>
+        </div>
+      </nav>
+    </div>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
   <main id="konten">
     <section class="hero" id="beranda" aria-labelledby="hero-title">
-      <div class="hero-top">
-        <div class="hero-copy">
-          <p class="hero-kicker">Kecamatan Jatiwaras, Kabupaten Tasikmalaya</p>
-          <h1 id="hero-title">Desa<br>Kertarahayu</h1>
-          <p class="hero-intro">Desa di kawasan perbukitan Kecamatan Jatiwaras, Kabupaten Tasikmalaya, seluas 6,28 km² yang terdiri dari empat dusun dengan pertanian dan perkebunan sebagai penggerak utama kehidupan warga.</p>
-          <div class="hero-foot">
-            <p class="hero-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
-            <a class="text-link" href="#pemerintahan">Lihat pemerintahan desa</a>
+      <div class="hero-inner">
+        <div class="hero-top">
+          <div class="hero-copy">
+            <p class="hero-kicker">
+              <span class="kicker-dot" aria-hidden="true"></span>
+              <span>Kecamatan Jatiwaras, Tasikmalaya · Semester I 2026</span>
+            </p>
+            <h1 id="hero-title">Desa <em>Kertarahayu</em></h1>
+            <p class="hero-intro">Desa di kawasan perbukitan Kecamatan Jatiwaras, Kabupaten Tasikmalaya, seluas 6,28 km² yang terdiri dari empat dusun dengan pertanian dan perkebunan sebagai penggerak utama kehidupan warga.</p>
+            <div class="hero-actions">
+              <a class="button-primary hero-cta" href="#data">
+                <span>Buka Data Desa</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+              </a>
+              <a class="button-secondary hero-secondary" href="#pemerintahan">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-4 7 4v12"/><path d="M9 21v-6h6v6"/></svg>
+                <span>Lihat Pemerintahan</span>
+              </a>
+            </div>
+            <div class="hero-foot">
+              <p class="hero-motto">Satuhu Sarestu Mapay Jalan Pangalasan</p>
+            </div>
           </div>
-        </div>
-        <div class="hero-emblem">
-          <picture>
-            <source srcset="assets/logo.webp" type="image/webp">
-            <img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu: kubah masjid biru di depan pohon palem, rumah beratap merah, padi, dan kapas" fetchpriority="high">
-          </picture>
+
+          <div class="hero-showcase" aria-label="Ringkasan sebaran kependudukan Desa Kertarahayu">
+            <div class="showcase-card showcase-main" data-spotlight>
+              <div class="showcase-head">
+                <h2>Sebaran Penduduk Dusun</h2>
+                <span class="status-pill"><i aria-hidden="true"></i>2026</span>
+              </div>
+              <div class="mini-dusun-list">
+                <a class="mini-dusun" href="#data" data-jump-dusun="cicongkok">
+                  <div class="md-row">
+                    <span class="md-name">Cicongkok <small>(7 RT)</small></span>
+                    <span class="md-val">1.245 Jiwa</span>
+                  </div>
+                  <span class="md-track" aria-hidden="true"><span class="md-fill md-fill-primary" style="width: 34%"></span></span>
+                </a>
+                <a class="mini-dusun" href="#data" data-jump-dusun="cicariu">
+                  <div class="md-row">
+                    <span class="md-name">Cicariu <small>(4 RT)</small></span>
+                    <span class="md-val">972 Jiwa</span>
+                  </div>
+                  <span class="md-track" aria-hidden="true"><span class="md-fill md-fill-secondary" style="width: 27%"></span></span>
+                </a>
+                <a class="mini-dusun" href="#data" data-jump-dusun="anggalasan">
+                  <div class="md-row">
+                    <span class="md-name">Anggalasan <small>(4 RT)</small></span>
+                    <span class="md-val">771 Jiwa</span>
+                  </div>
+                  <span class="md-track" aria-hidden="true"><span class="md-fill md-fill-tertiary" style="width: 21%"></span></span>
+                </a>
+                <a class="mini-dusun" href="#data" data-jump-dusun="jayamukti">
+                  <div class="md-row">
+                    <span class="md-name">Jayamukti <small>(4 RT)</small></span>
+                    <span class="md-val">675 Jiwa</span>
+                  </div>
+                  <span class="md-track" aria-hidden="true"><span class="md-fill md-fill-gold" style="width: 18%"></span></span>
+                </a>
+              </div>
+              <p class="showcase-note">Pilih dusun untuk membuka rinciannya di dasbor data.</p>
+            </div>
+
+            <div class="showcase-side">
+              <a class="showcase-card showcase-metric" href="#data">
+                <span class="sm-label">Total Kependudukan</span>
+                <strong class="sm-num"><span data-ticker="3663">3.663</span> Jiwa</strong>
+                <span class="sm-sub"><span data-ticker="1217">1.217</span> Kepala Keluarga</span>
+                <div class="sm-gender-bar" aria-label="Komposisi 52 persen laki-laki dan 48 persen perempuan">
+                  <span class="seg-l" style="flex: 1904"></span>
+                  <span class="seg-p" style="flex: 1759"></span>
+                </div>
+                <div class="sm-gender-meta">
+                  <span>L 1.904 (52%)</span>
+                  <span>P 1.759 (48%)</span>
+                </div>
+              </a>
+
+              <div class="showcase-card showcase-emblem">
+                <div class="hero-emblem">
+                  <picture>
+                    <source srcset="assets/logo.webp" type="image/webp">
+                    <img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu: kubah masjid biru di depan pohon palem, rumah beratap merah, padi, dan kapas" fetchpriority="high">
+                  </picture>
+                </div>
+                <div class="emblem-copy">
+                  <strong>Lambang Resmi</strong>
+                  <span>Pemerintah Desa Kertarahayu</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="hero-bar" aria-label="Ringkasan data Desa Kertarahayu">
-        <div class="hero-stats">
-          <a class="hero-stat" href="#data"><span>Penduduk</span><strong>3.663 jiwa</strong></a>
-          <a class="hero-stat" href="#data"><span>Kepala keluarga</span><strong>1.217 KK</strong></a>
-          <a class="hero-stat" href="#profil"><span>Wilayah</span><strong>4 dusun, 19 RT</strong></a>
-          <a class="hero-stat" href="#profil"><span>Luas wilayah</span><strong>6,28 km²</strong></a>
+      <div class="hero-bar-band" aria-label="Ringkasan data utama Desa Kertarahayu">
+        <div class="hero-bar">
+          <a class="hero-stat" href="#data">
+            <span class="stat-icon stat-icon-primary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </span>
+            <span class="stat-copy">
+              <strong>3.663</strong>
+              <span>Total Penduduk Jiwa</span>
+            </span>
+          </a>
+          <a class="hero-stat" href="#profil">
+            <span class="stat-icon stat-icon-secondary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+            </span>
+            <span class="stat-copy">
+              <strong>628 Ha</strong>
+              <span>Luas Wilayah (6,28 km²)</span>
+            </span>
+          </a>
+          <a class="hero-stat" href="#profil">
+            <span class="stat-icon stat-icon-tertiary" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+            </span>
+            <span class="stat-copy">
+              <strong>4 Dusun</strong>
+              <span>8 RW dan 19 RT Aktif</span>
+            </span>
+          </a>
+          <a class="hero-stat" href="#profil">
+            <span class="stat-icon stat-icon-gold" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </span>
+            <span class="stat-copy">
+              <strong>8 Titik</strong>
+              <span>Mata Air Alami Desa</span>
+            </span>
+          </a>
         </div>
-        <a class="button-primary hero-cta" href="#data">Buka data desa</a>
       </div>
     </section>
     <section class="profile section-wrap" id="profil" aria-labelledby="profile-title">
       <div class="section-head">
+        <span class="section-eyebrow">Profil &amp; Wilayah</span>
         <h2 id="profile-title">Profil Desa Kertarahayu</h2>
         <p class="lead">Kertarahayu adalah desa termuda di Kecamatan Jatiwaras, hasil pemekaran dari Desa Kersagalih. Desa ini tergabung dalam kerja sama antardesa Kawasan Pancamandala.</p>
       </div>
@@ -233,6 +344,7 @@
     </section>
     <section class="government section-wrap" id="pemerintahan" aria-labelledby="gov-title">
       <div class="section-head">
+        <span class="section-eyebrow">Tata Kelola Desa</span>
         <h2 id="gov-title">Pemerintahan Desa</h2>
         <p class="lead">Arah pembangunan, susunan perangkat, dan riwayat kepemimpinan Pemerintah Desa Kertarahayu.</p>
       </div>
@@ -321,6 +433,7 @@
     </section>
     <section class="data section-wrap" id="data" aria-labelledby="data-title">
       <div class="section-head">
+        <span class="section-eyebrow">Transparansi &amp; Data 2026</span>
         <h2 id="data-title">Data Desa</h2>
         <p class="lead">Kependudukan, keluarga, ekonomi, dan sarana Desa Kertarahayu per Semester I 2026. Pilih dusun untuk melihat angka wilayahnya.</p>
       </div>
@@ -334,6 +447,7 @@
     </section>
     <section class="potential section-wrap" id="potensi" aria-labelledby="potential-title">
       <div class="section-head">
+        <span class="section-eyebrow">Potensi Ekonomi</span>
         <h2 id="potential-title">Potensi Desa</h2>
         <p class="lead">Pertanian menjadi penyumbang terbesar perekonomian desa, didukung oleh sektor ekonomi kreatif, ruang wisata embung, dan kelembagaan usaha desa.</p>
       </div>
@@ -403,6 +517,7 @@
     </section>
     <section class="mitigation section-wrap" id="mitigasi" aria-labelledby="mitigation-title">
       <div class="section-head">
+        <span class="section-eyebrow">Kesiapsiagaan Bencana</span>
         <h2 id="mitigation-title">Peta Mitigasi Bencana</h2>
         <p class="lead">Peta kerawanan longsor Desa Kertarahayu (skala 1:5.000, Edisi I Tahun 2026) beserta kontak darurat dan koordinator wilayah di tiap dusun.</p>
       </div>
@@ -483,27 +598,73 @@
       </dialog>
     </section>
     <section class="contact section-wrap" id="kontak" aria-labelledby="contact-title">
-      <div class="contact-title">
-        <h2 id="contact-title">Kantor Desa</h2>
-      </div>
-      <div class="contact-detail">
-        <address>
-          <strong>Pemerintah Desa Kertarahayu</strong><br>
-          Dusun Cicariu, Kecamatan Jatiwaras<br>
-          Kabupaten Tasikmalaya, Jawa Barat
-        </address>
-        <p>Kantor desa berjarak sekitar 7 km dari ibu kota Kecamatan Jatiwaras dan 30 km dari ibu kota Kabupaten Tasikmalaya.</p>
-        <div class="contact-actions">
-          <button type="button" class="copy-btn copy-btn-dark" data-copy="Pemerintah Desa Kertarahayu, Dusun Cicariu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya, Jawa Barat" data-copy-label="Alamat Kantor Desa">Salin alamat kantor</button>
+      <div class="contact-banner">
+        <div class="contact-title">
+          <span class="section-eyebrow">Pelayanan &amp; Lokasi Kantor</span>
+          <h2 id="contact-title">Kantor Desa Kertarahayu</h2>
+          <p class="contact-distance">Berjarak sekitar 7 km dari ibu kota Kecamatan Jatiwaras dan 30 km dari ibu kota Kabupaten Tasikmalaya.</p>
+          <p class="contact-note">Nomor telepon, surel, dan jam pelayanan belum dipublikasikan di dokumen sumber. Untuk keperluan layanan, datang langsung ke kantor desa.</p>
         </div>
-        <p class="contact-note">Nomor telepon, surel, dan jam pelayanan belum dipublikasikan. Untuk keperluan layanan, datang langsung ke kantor desa.</p>
+        <div class="contact-detail">
+          <div class="contact-address-card">
+            <span class="contact-pin" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <address>
+              <strong>Pemerintah Desa Kertarahayu</strong>
+              Dusun Cicariu, Kecamatan Jatiwaras<br>
+              Kabupaten Tasikmalaya, Jawa Barat
+            </address>
+          </div>
+          <div class="contact-actions">
+            <button type="button" class="button-primary contact-copy-btn" data-copy="Pemerintah Desa Kertarahayu, Dusun Cicariu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya, Jawa Barat" data-copy-label="Alamat Kantor Desa">Salin Alamat Kantor</button>
+          </div>
+        </div>
       </div>
     </section>
   </main>
   <footer class="site-footer">
-    <a class="footer-brand" href="#beranda">Pemerintah Desa Kertarahayu</a>
-    <span>Kecamatan Jatiwaras, Kabupaten Tasikmalaya.</span>
-    <a href="#beranda" class="back-top">Kembali ke atas</a>
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <a class="footer-brand" href="#beranda">
+          <picture>
+            <source srcset="assets/logo.webp" type="image/webp">
+            <img src="assets/logo.png" width="422" height="461" alt="Lambang Desa Kertarahayu" loading="lazy">
+          </picture>
+          <span>Desa Kertarahayu</span>
+        </a>
+        <p class="footer-desc">Pemerintah Desa Kertarahayu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya, Jawa Barat.</p>
+        <p class="footer-copy">© 2026 Pemerintah Desa Kertarahayu</p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Navigasi</h3>
+        <a href="#profil">Profil &amp; Sejarah</a>
+        <a href="#pemerintahan">Visi, Misi &amp; Struktur</a>
+        <a href="#data">Dasbor Data Desa</a>
+        <a href="#potensi">Potensi Desa</a>
+      </div>
+
+      <div class="footer-col">
+        <h3>Informasi Wilayah</h3>
+        <a href="#mitigasi">Peta Mitigasi Bencana</a>
+        <a href="#mitigasi">Kontak Darurat Kebencanaan</a>
+        <a href="#kontak">Lokasi Kantor Desa</a>
+        <a href="#beranda" class="back-top">Kembali ke atas</a>
+      </div>
+
+      <div class="footer-col footer-location">
+        <h3>Alamat Kantor</h3>
+        <p class="footer-loc-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span>Kantor Desa di Dusun Cicariu, Kecamatan Jatiwaras, Kabupaten Tasikmalaya</span>
+        </p>
+        <p class="footer-loc-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          <span>Sumber data: Buku Profil Desa Semester I 2026</span>
+        </p>
+      </div>
+    </div>
   </footer>
   <script type="module" src="js/app.js"></script>
 </body>
