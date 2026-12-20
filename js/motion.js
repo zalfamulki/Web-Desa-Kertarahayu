@@ -116,7 +116,7 @@ export function initReveal() {
     ['.mission-items', 'li'],
     ['.org-figure', null],
     ['.leaders', ':scope > *'],
-    ['.potential-layout', '.potential-primary, .potential-item'],
+    ['.potential-stack', '.potential-primary, .potential-item'],
     ['.contact-detail', ':scope > *'],
     ['.map-slot', null]
   ].forEach(([container, child]) => revealGroup(container, child));
@@ -146,14 +146,47 @@ export function initScrollProgress() {
 }
 
 export function initPress() {
-  bindPress(document, '.button-primary, .button-secondary, .nav-contact, .dialog-close, .link-button, .text-link, .tabs button, .menu-toggle, .zoom-btn, .hero-stat');
+  bindPress(document, '.button-primary, .button-secondary, .nav-contact, .dialog-close, .link-button, .text-link, .tabs button, .menu-toggle, .zoom-btn, .showcase-metric, .mini-dusun');
+}
+
+/** Efek sorotan halus mengikuti kursor (pola MagicCard), animasi angka (NumberTicker), dan pintasan dusun pada Hero Showcase. */
+export function initHeroShowcase() {
+  const card = document.querySelector('[data-spotlight]');
+  if (card && window.matchMedia('(pointer: fine)').matches) {
+    card.addEventListener('pointermove', event => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', `${event.clientX - rect.left}px`);
+      card.style.setProperty('--spot-y', `${event.clientY - rect.top}px`);
+      card.style.setProperty('--spot-o', '1');
+    });
+    card.addEventListener('pointerleave', () => card.style.setProperty('--spot-o', '0'));
+  }
+
+  /* Klik mini bar dusun di Hero langsung mengaktifkan filter dusun tersebut di dasbor. */
+  document.querySelectorAll('[data-jump-dusun]').forEach(link => {
+    link.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('desa:navigate', { detail: { dusun: link.dataset.jumpDusun, tab: 'penduduk' } }));
+    });
+  });
+
+  if (!lib) return;
+  document.querySelectorAll('[data-ticker]').forEach(el => {
+    const target = Number(el.dataset.ticker);
+    const dec = Number(el.dataset.tickerDec || 0);
+    el.dataset.value = '0';
+    countTo(el, target, v => Number(v).toLocaleString('id-ID', { minimumFractionDigits: dec, maximumFractionDigits: dec }));
+  });
+  const fills = document.querySelectorAll('.hero-showcase .md-fill');
+  if (fills.length) {
+    lib.animate(fills, { scaleX: [0, 1] }, { ...SPRING_SOFT, delay: lib.stagger(0.06, { startDelay: 0.2 }) });
+  }
 }
 
 /** Gerak pegas halus saat kursor melayang di atas kartu interaktif (tidak diterapkan pada logo). */
 export function initHover() {
   if (!lib || !window.matchMedia('(pointer: fine)').matches) return;
   const lift = { type: 'spring', stiffness: 340, damping: 24 };
-  lib.hover('.potential-item, .hero-stat, .map-figure, .org-figure', element => {
+  lib.hover('.potential-item, .showcase-metric, .map-figure, .org-figure', element => {
     lib.animate(element, { y: -3 }, lift);
     return () => lib.animate(element, { y: 0 }, lift);
   });

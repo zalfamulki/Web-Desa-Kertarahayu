@@ -2,7 +2,7 @@ import { initNavigation } from './navigation.js';
 import { initDashboard } from './dashboard.js';
 import { initProfile } from './profile.js';
 import { initMapDialog } from './map-dialog.js';
-import { loadMotion, initReveal, initScrollProgress, initPress, initHover, initScrollDepth } from './motion.js';
+import { loadMotion, initReveal, initScrollProgress, initPress, initHover, initHeroShowcase } from './motion.js';
 import { initAtmosphere } from './atmosphere.js';
 import { initSearch } from './search.js';
 import { initCopyButtons } from './toast.js';
@@ -78,8 +78,8 @@ async function loadSections() {
     initScrollProgress();
     initReveal();
     initHover();
-    initScrollDepth();
   }
+  initHeroShowcase();
   initPress();
 }
 

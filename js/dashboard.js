@@ -3,7 +3,7 @@ import {
   usiaSekolah, ternak, rumah, sarana
 } from './data.js';
 import { fmt, fmtDec, pct, bars, genderBars, pyramid, donut, figures } from './charts.js';
-import { growBars, countTo, slideTo, animateDonut, enterPanel, pop } from './motion.js';
+import { growBars, countTo, animateDonut, enterPanel, pop } from './motion.js';
 
 const TABS = [
   { id: 'penduduk', label: 'Penduduk' },
@@ -29,7 +29,6 @@ function selectorMarkup() {
   return `
     <legend>Tampilkan data untuk</legend>
     <div class="dusun-options" id="dusun-options">
-      <span class="dusun-pill" aria-hidden="true"></span>
       ${options.map(o => `
         <input type="radio" name="dusun" id="dusun-${o.id}" value="${o.id}"${o.id === state.dusun ? ' checked' : ''}>
         <label for="dusun-${o.id}">
@@ -52,7 +51,7 @@ const kpiMarkup = `
   </dl>`;
 
 function tabsMarkup() {
-  return `<span class="tab-indicator" aria-hidden="true"></span>` + TABS.map(tab =>
+  return TABS.map(tab =>
     `<button type="button" role="tab" id="tab-${tab.id}" aria-selected="${tab.id === state.tab}" aria-controls="dash-panel" tabindex="${tab.id === state.tab ? 0 : -1}">${tab.label}</button>`).join('');
 }
 
@@ -335,15 +334,6 @@ export function initDashboard() {
     filter.innerHTML = selectorMarkup();
     kpis.innerHTML = kpiMarkup;
     tabs.innerHTML = tabsMarkup();
-    const pill = filter.querySelector('.dusun-pill');
-    const indicator = tabs.querySelector('.tab-indicator');
-
-    const placeMarkers = (instant = false) => {
-      const label = filter.querySelector('input:checked + label');
-      if (label) slideTo(pill, { left: label.offsetLeft, top: label.offsetTop, width: label.offsetWidth, height: label.offsetHeight }, instant);
-      const tab = tabs.querySelector('[aria-selected="true"]');
-      if (tab) slideTo(indicator, { left: tab.offsetLeft, top: tab.offsetTop, width: tab.offsetWidth, height: tab.offsetHeight }, instant);
-    };
 
     const renderPanel = ({ tabChange = false } = {}) => {
       panel.innerHTML = PANELS[state.tab]();
@@ -356,16 +346,12 @@ export function initDashboard() {
     bindPanelHover(panel);
     updateKpis(kpis, { animate: false });
     renderPanel();
-    placeMarkers(true);
-    if (document.fonts?.ready) document.fonts.ready.then(() => placeMarkers(true));
-    new ResizeObserver(() => placeMarkers(true)).observe(dash);
 
     const setDusun = id => {
       if (state.dusun === id) return;
       state.dusun = id;
       const radio = filter.querySelector('#dusun-' + id);
       radio.checked = true;
-      placeMarkers();
       updateKpis(kpis);
       renderPanel();
     };
@@ -377,7 +363,6 @@ export function initDashboard() {
         button.setAttribute('aria-selected', String(active));
         button.tabIndex = active ? 0 : -1;
       });
-      placeMarkers();
       renderPanel({ tabChange: true });
       if (focus) tabs.querySelector('#tab-' + id).focus();
     };
