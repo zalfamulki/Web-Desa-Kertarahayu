@@ -1,0 +1,10 @@
+# Berkas sumber dan dokumentasi internal yang tidak perlu di-deploy ke Vercel
+*.pdf
+*.md
+build.js
+serve.js
+index.template.html
+partials/
+.git/
+.gitignore
+.vercelignore

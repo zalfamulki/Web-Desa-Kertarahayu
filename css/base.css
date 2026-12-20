@@ -30,7 +30,7 @@
 html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; overflow-x: hidden; }
 body { margin: 0; min-width: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.65 var(--body); overflow-x: clip; overflow-wrap: break-word; -webkit-tap-highlight-color: transparent; }
 /* Anak grid dan flex tidak boleh melebihi kolomnya (penyebab halaman melebar di ponsel). */
-.profile-grid > *, .border-and-map > *, .land-and-dusun > *, .potential-primary > *, .potential-grid > *, .contact > *, .government > *, .panel-grid > *, .hero-grid > *, .dash > * { min-width: 0; }
+.profile-grid > *, .border-and-map > *, .land-and-dusun > *, .potential-primary > *, .potential-grid > *, .contact > *, .government > *, .panel-grid > *, .hero-top > *, .dash > * { min-width: 0; }
 table { max-width: 100%; }
 img { max-width: 100%; height: auto; }
 h1, h2, h3, h4, p, dl, dd, ul, ol, figure, blockquote { margin: 0; }
