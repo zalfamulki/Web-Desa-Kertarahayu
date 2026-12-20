@@ -10,7 +10,7 @@ import { initCopyButtons } from './toast.js';
 /* Pustaka animasi dimuat bersamaan dengan bagian halaman, tetapi tidak pernah menahan tampilan. */
 const motionReady = loadMotion();
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-const SPLASH_MIN_MS = 1600;
+const SPLASH_MIN_MS = 450;
 const startedAt = performance.now();
 
 /* Layar pembuka tampil minimal sebentar agar animasinya selesai, lalu memudar. Hanya tampil sekali per sesi. */
@@ -28,7 +28,7 @@ function finishSplash() {
     root.classList.add('splash-done');
     try { sessionStorage.setItem('splash-seen', '1'); } catch (error) { /* penyimpanan dinonaktifkan */ }
     splash.addEventListener('transitionend', () => splash.remove(), { once: true });
-    setTimeout(() => splash.remove(), 1500);
+    setTimeout(() => splash.remove(), 700);
   }, remaining);
 }
 
